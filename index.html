@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הערכת סיכון והתערבות באובדנות — שפ״ח שדרות</title>
+<meta name="description" content="מדריך עבודה קליני למתמחות ומתמחים — הערכת סיכון והתערבות באובדנות, שפ״ח שדרות">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1d3b2c; --green-2:#2b5440; --lime:#d9e97a; --lime-soft:#f3f8d6;
+  --bg:#f5f6f2; --card:#ffffff; --ink:#1b2620; --muted:#5d6b63; --line:#e3e7e0;
+  --red:#b3261e; --red-soft:#fdecea; --amber:#f6e7b8; --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Heebo',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65}
+a{color:inherit}
+.layout{display:flex;min-height:100vh}
+/* sidebar (right side in RTL) */
+aside{width:290px;flex-shrink:0;background:#eef1ea;border-inline-end:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.side-home{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;text-decoration:none;font-size:18px}
+.side-label{font-size:14px;color:var(--muted);margin:16px 6px 4px}
+.side-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-decoration:none;font-size:16px;background:#fff;border:1px solid var(--line)}
+.side-link .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--bg)}
+.side-link.active{background:var(--green);color:#fff;border-color:var(--green)}
+.side-link.active .n{background:var(--lime);color:var(--green)}
+.side-foot{margin-top:auto;font-size:13px;color:var(--muted);padding:12px;border-top:1px solid var(--line)}
+.btn.menu-btn{display:none}
+main{flex:1;min-width:0;padding:34px 40px 120px;max-width:1080px;margin:0 auto;width:100%}
+/* hero */
+.hero{background:var(--green);color:#fff;border-radius:28px;padding:48px 44px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:var(--lime);opacity:.18}
+.hero .kicker{color:var(--lime);font-weight:700;font-size:17px}
+.hero h1{font-size:46px;line-height:1.15;margin:10px 0 14px;font-weight:800}
+.hero p{font-size:21px;opacity:.9;max-width:640px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--green);font-weight:800;padding:14px 26px;border-radius:14px;text-decoration:none;font-size:18px;border:0;cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--green);color:#fff}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+h2.sec{font-size:26px;margin:44px 0 18px;display:flex;align-items:center;gap:12px}
+h2.sec:before{content:"";width:6px;height:28px;background:var(--green);border-radius:4px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.stage-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-decoration:none;display:block;transition:.2s}
+.stage-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(29,59,44,.1)}
+.badge{width:44px;height:44px;border-radius:14px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:22px;margin-bottom:12px}
+.stage-card h3{margin:0 0 6px;font-size:22px}
+.stage-card p{margin:0;color:var(--muted);font-size:17px}
+.rule{background:var(--lime-soft);border:1px solid #e4edb4;border-radius:var(--radius);padding:24px}
+.rule h3{margin:6px 0;font-size:21px}.rule p{margin:0;color:#3d4a42}
+/* station pages */
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:18px}
+.stepper a{text-align:center;padding:10px 0;border-radius:11px;font-weight:700;text-decoration:none;font-size:18px}
+.stepper a.active{background:var(--green);color:var(--lime)}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:26px;flex-wrap:wrap}
+.tabs a{flex:1;text-align:center;padding:11px 14px;border-radius:11px;text-decoration:none;font-weight:600;font-size:17px;min-width:140px}
+.tabs a.active{background:var(--green);color:#fff}
+.page-title{font-size:36px;font-weight:800;margin:0 0 6px;line-height:1.2}
+.page-sub{font-size:20px;color:var(--muted);margin:0 0 6px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 26px}
+.item{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--lime-soft);border:1px solid #dfe9a6;color:var(--green);display:grid;place-items:center;font-weight:800}
+.item h4{margin:4px 0 6px;font-size:21px}
+.item p{margin:0;color:#3f4b44}
+.quote{margin-top:12px;background:var(--lime-soft);border-radius:12px;padding:12px 16px;border-inline-start:4px solid var(--green)}
+.quote small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.quote div{font-size:19px;font-weight:600;color:var(--green)}
+.callout{background:var(--lime-soft);border:1px solid #dfe9a6;border-radius:var(--radius);padding:20px 24px;margin-top:18px}
+.callout h4{margin:0 0 6px;font-size:20px}.callout p{margin:0}
+.callout.red{background:var(--red-soft);border-color:#f3c3be}
+.callout.red h4{color:var(--red)}
+.redlines{background:var(--red-soft);border:1px solid #f3c3be;border-radius:var(--radius);padding:24px}
+.redlines .lead{font-weight:700;color:var(--red);margin:0 0 16px;font-size:19px}
+.redlines .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.redlines .c{background:#fff;border-radius:14px;padding:18px}
+.redlines .c h4{margin:0 0 6px;color:var(--red);font-size:19px}.redlines .c p{margin:0;font-size:16px}
+.tool-card{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--green);color:#fff;border-radius:var(--radius);padding:24px 28px;margin-top:18px}
+.tool-card small{color:var(--lime);font-weight:700}.tool-card h4{margin:4px 0;font-size:22px}.tool-card p{margin:0;opacity:.85}
+table.mx{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.mx th{background:var(--green);color:#fff;text-align:right;padding:14px 18px;font-size:17px}
+.mx td{padding:16px 18px;border-top:1px solid var(--line);vertical-align:top;font-size:17px}
+.mx tr.lvl td{background:#f7f8f4;font-weight:800;font-size:19px;padding:12px 18px}
+.mx tr.lvl td span{font-weight:500;font-size:15px;color:var(--muted);margin-inline-start:10px}
+.mx tr.l0 td:first-child{border-inline-start:6px solid #9cc5a5}.mx tr.l1 td:first-child{border-inline-start:6px solid #d9e97a}
+.mx tr.l2 td:first-child{border-inline-start:6px solid #f0c25e}.mx tr.l3 td:first-child{border-inline-start:6px solid #d9534f}
+.mx tr.lvl.l3 td{background:var(--red-soft);color:var(--red)}
+.scale{display:flex;gap:6px;align-items:center;margin:8px 0 14px}
+.scale span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:1px solid var(--line);background:#fff}
+.scale span:nth-child(4){border-color:#f0a0a0;color:var(--red)}.scale span:nth-child(5){border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.pill{display:inline-block;background:var(--red-soft);color:var(--red);font-weight:700;border-radius:99px;padding:4px 14px;font-size:15px}
+/* chain */
+.chain{display:flex;flex-direction:column;gap:10px}
+.link{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;cursor:pointer;display:flex;gap:16px;align-items:flex-start;width:100%;text-align:right;font-family:inherit;font-size:inherit;color:inherit}
+.link .ln{font-weight:800;font-size:22px;color:var(--green-2);width:40px}
+.link h4{margin:0;font-size:20px}.link .tag{color:var(--muted);font-size:15px}
+.link.open{border:2px solid var(--green);box-shadow:0 8px 24px rgba(29,59,44,.08)}
+.link .body{margin-top:8px}
+.link.blocked{opacity:.45;text-decoration:line-through}
+.window{border:2px dashed var(--green-2);border-radius:14px;padding:10px 16px;text-align:center;font-weight:700;color:var(--green-2);background:var(--lime-soft)}
+.window.stop{background:var(--green);color:var(--lime);border-style:solid;text-align:right}
+.window.stop p{margin:4px 0 0;color:#fff;font-weight:400}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+/* safety */
+.dots{display:flex;gap:8px;margin-bottom:18px}
+.dots button{flex:1;height:10px;border-radius:99px;border:0;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--green)}
+.step-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.step-card .big{font-size:52px;font-weight:800;color:var(--lime);-webkit-text-stroke:1.5px var(--green);line-height:1}
+.step-card h3{font-size:28px;margin:8px 0 20px}
+.blk{border-radius:14px;padding:16px 20px;margin-bottom:12px}
+.blk small{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.blk.a{background:#f4f6f1}.blk.b{background:var(--lime-soft);font-size:19px;font-weight:600;color:var(--green)}.blk.c{background:#eef3fb}
+.foot-nav[hidden]{display:none!important}
+.foot-nav{position:fixed;bottom:0;inset-inline-end:0;inset-inline-start:290px;background:rgba(245,246,242,.95);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 40px;display:flex;justify-content:space-between;gap:12px}
+@media (max-width:900px){
+  aside{position:fixed;inset-inline-start:0;transform:translateX(100%);transition:.25s;z-index:20}
+  aside.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.2)}
+  .btn.menu-btn{display:inline-flex;position:fixed;top:12px;inset-inline-start:12px;z-index:30}
+  main{padding:70px 16px 110px}
+  .g3,.g2,.redlines .cards{grid-template-columns:1fr}
+  .hero{padding:32px 24px}.hero h1{font-size:32px}
+  .foot-nav{inset-inline-start:0;padding:10px 16px}
+  .page-title{font-size:28px}
+  .mx thead{display:none}.mx td{display:block}
+}
+</style>
+</head>
+<body>
+<button class="btn dark menu-btn" onclick="document.querySelector('aside').classList.toggle('open')">☰ תפריט</button>
+<div class="layout">
+  <aside id="side"></aside>
+  <main id="app"></main>
+</div>
+<div class="foot-nav" id="footnav" hidden></div>
+
+<script>
+const STATIONS = [
+{n:1, short:"זיהוי והפניה", card:"ביה״ס מזהה מצוקה ומעביר טופס הפנייה כתוב לייעוץ ולשפ״ח, לצד בדיקת קווים אדומים למיון.",
+ title:"זיהוי והפניה — שער הכניסה ונורות אזהרה", sub:"בדיקת נורות אזהרה, עיגון ההפניה בכתב מול המסגרת החינוכית ושלילת קווים אדומים למיון.",
+ tabs:[{key:"main", sections:[
+  {type:"list", title:"חמש נורות אזהרה לזיהוי מוקדם", items:[
+   ["ביטוי ישיר או עקיף","אמירות אובדניות מפורשות כגון ״בא לי למות״, ביטויי ייאוש וחוסר תקווה, או כתיבה וציור בעלי אופי אובדני."],
+   ["שינוי סטטוס מנטלי","החמרה סימפטומטית קיצונית, טריגר סביבתי קשה, הסתגרות ואנהדוניה, תגובה חריגה למשבר או חשיפה לאובדנות בסביבה הקרובה."],
+   ["התנהגות בפועל ומחוות פרידה","ניסיון אובדני, הכנה לניסיון, חלוקת חפצים אישיים, או פגיעה עצמית לא אובדנית המחייבת בירור כוונות ושלילת סיכון."],
+   ["רמזים במהלך פגישה טיפולית קיימת","היכרות ראשונית או טיפולית שבה עולים גורמי סיכון משמעותיים כגון דיכאון, חרדה או היסטוריה פסיכיאטרית הדורשים בירור אקטיבי."],
+   ["רגיעה פתאומית ולא מוסברת לאחר סערה","מעבר חד ממצוקה עמוקה וסערה רגשית לשלווה פתאומית — לעיתים סימן לכך שהילד קיבל החלטה והשלים עימה."]]},
+  {type:"list", title:"שער הכניסה והעבודה מול המסגרת החינוכית", items:[
+   ["הכרח תיעודי — אין הערכה על בסיס שמועת מסדרון","אין קבלת תלמיד/ה להערכה ללא טופס הפניה כתוב מביה״ס המפרט תיאור האירוע, טריגרים, תפקוד לימודי וחברתי, כיצד נודע לביה״ס והתערבויות קודמות — כעוגן קליני ומשפטי."],
+   ["ניהול סירובי הורים להגיע להערכה","במקרה של סירוב הורים להגיע, ביה״ס מחויב להתייעץ עם עו״ס חוק נוער, ורשאי לדרוש השגחה צמודה כתנאי לשהות הילד/ה במסגרת החינוכית."]]},
+  {type:"redlines"},
+  {type:"callout", red:true, title:"כלל ברזל — סמכות רפואית בלעדית", text:"פסיכיאטר הוא הגורם הרפואי היחיד המוסמך לקבוע השגחה צמודה 24/7. אין לקחת אחריות זו ללא גיבוי רפואי במצבי קיצון."}
+ ]}]},
+{n:2, short:"התארגנות ובירוקרטיה", card:"קביעת דחיפות, זימון הורים וילד, החתמה על טפסי הסכמה וויתור סודיות ואינטייק מקדים.",
+ title:"התארגנות, בירוקרטיה ואינטייק הורים", sub:"החתמה על הסכמה לפני תחילת השיחה, תיאום דיסקרטי מול ביה״ס ואיסוף רקע מותאם גיל.",
+ tabs:[{key:"main", sections:[
+  {type:"list", title:"הכנה, הסכמה ואינטייק ראשוני עם ההורים", items:[
+   ["בירוקרטיה קודמת לכל — החתמה לפני תחילת הפגישה","החתמת ההורים על טופס הסכמה להערכת סיכון וויתור סודיות חייבת להתבצע לפני תחילת השיחה כעוגן אתי ומשפטי."],
+   ["תיאום דיסקרטי מול המסגרת החינוכית","בירור מועד הגעת ההורים, שמירה על פרטיות התלמיד/ה בעת היציאה מהכיתה ווידוא השגחה רציפה עד למסירה לידי ההורים."],
+   ["אינטייק מקדים ואנמנזה עם ההורים","הבנת הטריגר מנקודת מבטם, רקע התפתחותי, אבחנות קודמות, טיפול תרופתי פעיל — ובפרט התחלה או שינוי במינון נוגדי דיכאון בשבועות הראשונים שבהם האנרגיה חוזרת לפני השיפור במצב הרוח — והיסטוריה של אובדנות ודיכאון במשפחה."],
+   ["התאמת גיל לגיל הרך — גן עד כיתה ג׳","בגילאים הצעירים ההורים נמצאים במרכז ההערכה, והמידע נאסף דרכם באמצעות תצפיות התנהגותיות ואירועים שנראו כתאונות."]]}
+ ]}]},
+{n:3, short:"הערכה קלינית", card:"כניסה הדרגתית לשיח, העברת סולם קולומביה, זיהוי טריגרים וניתוח שרשרת.",
+ title:"שיחת ההערכה הקלינית עם התלמיד/ה", sub:"סטינג מוגן וגורמי בירור, ארבע השאלות ההדרגתיות וסולם קולומביה.",
+ tabs:[
+ {key:"setting", label:"סטינג, עמדה וגורמי בירור", sections:[
+  {type:"list", title:"סטינג ועמדה טיפולית בשיחה", items:[
+   ["הפרדת כוחות וסטינג מוגן","שואפים לנהל לפחות חלק מהשיחה עם הילד/ה בנפרד, למעט גיל צעיר מאוד או חרדה קיצונית — אז רצוי להתחיל עם דמות מוכרת בחדר."],
+   ["לשבור את הטאבו","מעיזים לשאול ישירות על מוות, וכן על נושאים הנחשבים כטאבו: זהות מינית להט״ב, שימוש בסמים ואלכוהול, כישלונות וטראומות או פגיעות מיניות בעבר."],
+   ["המוקד הוא המצוקה, האמביוולנטיות ו״פרלמנט הנפש״","שאלות על אובדנות אינן צריכות להשתלט על כל השיחה; מתמקדים בחיבור אותנטי לחוויית הכאב והבדידות ומכירים בקולות המנוגדים שבתוך הילד — הדחף להפסיק את הסבל לצד הרצון לחיות."],
+   ["לא לגנוב את השורות הטובות — עמדת הריאיון המוטיבציוני","כאשר המטפל ממהר לשכנע שהחיים יפים, הנער נדחף להגן על הצד האובדני. מחזיקים את שני קולות האמביוולנטיות כדי שהנער עצמו ישמיע את הסיבות לחיות, ומחדדים בעדינות אי-התאמות בין הדחף האובדני לבין ערכיו ועתידו.","״אם רוני בעוד כמה שנים היה פוגש אותך היום, מה הוא היה אומר לך על מה שחשוב לך בחיים?״","דוגמה לחידוד אי-התאמה"]]},
+  {type:"list", title:"מוקדי בירור משלימים", items:[
+   ["נגישות וזמינות לאמצעים קטלניים","בירור ישיר האם קיימת בבית או בסביבה גישה לתרופות, כלי נשק, חפצים חדים או מקומות גבוהים — והאם נערכו פעולות הכנה."],
+   ["ראיית מנהרה ותחושת התמלכדות","זיהוי הצטמצמות החשיבה לחוויית שחור-שחור ללא חלופות, ותחושת התמלכדות וכאב נפשי בלתי נסבל שמהם הילד אינו רואה מוצא."],
+   ["חשיפה ברשתות חברתיות ושימוש בחומרים","השפעת שעות מסך מרובות, בריונות ובריונות ברשת — הן כנפגע והן כפוגע, הדבקה חברתית או שימוש באלכוהול וחומרים פסיכואקטיביים המפחיתים שליטה."],
+   ["בדידות סובייקטיבית מול דמויות עוגן","בחינת תחושת השייכות והבדידות הפנימית של הנער/ה מול קיומו של מבוגר משמעותי אחד לפחות שאליו ניתן לפנות."]]}]},
+ {key:"gradual", label:"שאלות מקדימות", sections:[
+  {type:"list", title:"ארבע השאלות ההדרגתיות לפתיחת השיח", items:[
+   ["התקופה האחרונה וגורמי לחץ","פתיחה אמפתית על הזמן האחרון ועל אירועים או עומסים שהקשו והלחיצו.","״איך עוברת עליך התקופה האחרונה? היו דברים שהכבידו או הלחיצו אותך במיוחד?״"],
+   ["רגשות קשים — עצב, חרדה ופחד","העמקה בחוויה הרגשית שמאחורי הלחץ ובדיקת נוכחות של עצב מתמשך, חרדה או בדידות.","״כשדברים כאלה קורים, הרבה פעמים מרגישים עצב כבד, פחד או בדידות. איך זה מרגיש אצלך?״"],
+   ["בירור חוסר תקווה","בדיקה האם מעבר לעצב ולחרדה קיימת תחושה פסימית שהמצב לא יוכל להשתפר.","״כשמרגישים כל כך מוצפים או מדוכאים, לפעמים עולה תחושה שאין תקווה ושהמצב לא ישתפר. גם אתה מרגיש ככה לפעמים?״"],
+   ["שאלה ישירה ומפורשת על אובדנות","אם עולה מצוקה או חוסר תקווה, עוברים לשאלה ישירה הכוללת את המילה התאבדות — כגשר מיידי לסולם קולומביה.","״אנשים שמרגישים כאב וחוסר תקווה לפעמים חושבים על התאבדות. האם אתה חושב על התאבדות או על רצון למות?״"]]},
+  {type:"next", href:"#/s/3/columbia", label:"המשך לשאלון קולומביה"}]},
+ {key:"columbia", label:"שאלון קולומביה", sections:[
+  {type:"list", title:"קווים כלליים להעברת סולם קולומביה", items:[
+   ["בירור כפול — לאחרונה ואי-פעם בחיים","בודקים הן את התקופה האחרונה והן את נקודת השיא בעבר, שכן חומרת המחשבות או ההתנהגות בעבר היא המנבא החזק ביותר לסיכון עתידי."],
+   ["כוונה חלקית למות","אין צורך בכוונה של 100% למות; גם כוונה חלקית בשיעור נמוך, כל עוד אינה אפס, מגדירה מחשבה או מעשה כאובדניים."],
+   ["כלל הסינון — שאלות 1 ו־2 תחילה","שואלים תמיד את שתי שאלות הסינון הראשונות. רק אם ניתנה תשובה חיובית לשאלה 2 ממשיכים לשאלות 3 עד 5, ותמיד משלימים את שאלה 6 על התנהגות אובדנית."]]},
+  {type:"list", title:"שאלות החובה בסולם קולומביה", items:[
+   ["משאלת מוות פסיבית","רצון להיות מת או ללכת לישון ולא להתעורר, ללא כוונה אקטיבית לפגוע בעצמך.","״האם איחלת לעצמך למות או ללכת לישון ולא להתעורר?״"],
+   ["מחשבות אובדניות פעילות לא ספציפיות","מחשבות ממשיות על התאבדות או על סיום החיים, עדיין ללא שיטה, כוונה או תוכנית.","״האם היו לך ממש מחשבות להתאבד או להרוג את עצמך?״"],
+   ["מחשבות פעילות עם שיטה — ללא כוונת ביצוע","מחשבה על דרך אפשרית לביצוע המעשה, אך ללא כוונה להוציא זאת לפועל.","״האם חשבת איך היית עושה את זה?״"],
+   ["מחשבות פעילות עם כוונה מסוימת — ללא תוכנית מפורטת","קיום כוונה מסוימת לבצע את המעשה, מעבר למחשבה חולפת בלבד.","״האם היו לך מחשבות כאלה והייתה לך איזושהי כוונה לפעול לפיהן?״"],
+   ["כוונה ותוכנית מוגדרת ומפורטת","המצב המסוכן ביותר: קיומן של דרך, זמן, מקום ואמצעים מוגדרים יחד עם כוונת ביצוע.","״האם התחלת לתכנן או תכננת את הפרטים של איך ומתי לעשות זאת, והאם בכוונתך להוציא זאת לפועל?״"],
+   ["התנהגות אובדנית — ניסיון שבוצע, סוכל, הופסק או הכנה","בירור ניסיון אובדני בפועל, ניסיון שסוכל על ידי גורם חיצוני, ניסיון שהאדם עצמו קטע ברגע האחרון, או פעולות הכנה מוקדמות.","״האם אי-פעם עשית משהו, התחלת לעשות משהו או התכוננת לעשות משהו כדי לסיים את חייך?״"]]},
+  {type:"tool", title:"סולם קולומביה המלא והאינטראקטיבי", text:"העמקה בשלושת הצירים: מדרג החשיבה, סולם העוצמה 1–5 וקטגוריות ההתנהגות.", href:"#/t/columbia", cta:"פתח סולם מלא"}]}
+ ]},
+{n:4, short:"גיבוש רמת סיכון", card:"שקלול הנתונים במטריצה האבחנתית, איזון סיכון מול חוסן והתייעצות עם מדריך.",
+ title:"שקלול ממצאים וגיבוש רמת סיכון", sub:"סיווג במטריצה האבחנתית מאפסי ועד חמור, ואיזון גורמי סיכון מול גורמי חוסן.",
+ tabs:[{key:"matrix", label:"מטריצת דרגות הסיכון", sections:[{type:"matrix"}]},{key:"factors", label:"סיכון מול חוסן", sections:[{type:"factors"}]}]},
+{n:5, short:"התערבות ומשוב", card:"בניית תוכנית ביטחון מדרגית או הפניה דחופה למיון, ושיחת סיכום והנחיות להורים.",
+ title:"התערבות, תוכנית ביטחון ומשוב להורים", sub:"בנייה משותפת של שישה צעדי ביטחון, הנחיות להרחקת אמצעים ומתן מכתב סיכום להורים.",
+ tabs:[
+ {key:"plan", label:"תוכנית ביטחון ושרשרת", sections:[
+  {type:"list", title:"דגשים כלליים לבניית התוכנית וניתוח השרשרת", items:[
+   ["ניתוח שרשרת לפני בניית התוכנית","פירוק האירוע מהטריגר ועד התוצאה מאפשר לזהות בדיוק את החוליה שבה חסרה מיומנות ויסות, ולבנות סביבה את צעדי ההתמודדות."],
+   ["רשימה היררכית מעשית — ולא ״חוזה אי-התאבדות״","תוכנית הביטחון נכתבת יחד עם הילד/ה בשפה ברורה וזמינה לרגעי הגל האובדני, ואינה מסתמכת על הבטחה פורמלית לא לפגוע בעצמם."],
+   ["התקדמות הדרגתית מכוחות פנימיים לעזרה חיצונית","מתחילים בזיהוי סימני אזהרה ובכלים שהילד/ה מפעילים לבד, ומתקדמים בהדרגה לתמיכה חברתית, פנייה להורים או למבוגר אחראי, קווי חירום ומיון כקו אחרון."],
+   ["קונקרטיות, זמינות והתאמה אישית","ככל שהצעדים מפורטים ומדויקים יותר — כולל שמות, מספרי טלפון ופעולות מוגדרות הנגישות בנייד — כך עולה הסיכוי שהילד/ה יפעילו אותם בזמן מצוקה."]]},
+  {type:"tool", title:"ניתוח שרשרת אינטראקטיבי", text:"מיפוי מיקרו-רזולוטיבי מהטריגר ועד התוצאה לזיהוי החוליה שבה נדרשת מיומנות ויסות.", href:"#/t/chain", cta:"לניתוח שרשרת"},
+  {type:"tool", title:"מדריך העברת תוכנית ביטחון", text:"פירוט הרציונל, הניסוח המומלץ מול הילד ותפקיד ההורים בכל אחד מששת הצעדים.", href:"#/t/safety", cta:"למדריך המלא"}]},
+ {key:"parents", label:"שיחה והנחיות להורים", sections:[
+  {type:"list", title:"סגירת המפגש מול ההורים", items:[
+   ["שקיפות מלאה ואמפתיה","שיקוף רמת הסיכון שהוערכה בצורה ברורה, ישירה ונטולת עמימות, מתוך עמדה תומכת ולא מאשימה."],
+   ["הנחיות פיזיות חד-משמעיות והשגחה","הוראה ברורה להרחקת אמצעים קטלניים מהבית — נעילת תרופות והגבלת כמות כדורים זמינה, סכינים ופינוי נשק — והתאמת רמת ההשגחה. חשוב להסביר להורים שהדחף האובדני קצר ואימפולסיבי, וחסימת גישה לאמצעי אינה גורמת למעבר לאמצעי אחר אלא מאפשרת לגל לחלוף.","״הדחף לפגוע בעצמך הוא לרוב קצר ואימפולסיבי; כשנועלים תרופות או מרחיקים אמצעים מסוכנים, העיכוב של כמה דקות מאפשר לגל לחלוף ומציל חיים — בלי שהילד עובר לחפש דרך אחרת״.","מענה להתנגדות הורים"],
+   ["גיוס לברית הטיפולית","חיבור ההורים למצוקת הילד, וידוא הבנת תפקידם המרכזי בתוכנית הביטחון שהוכנה ותקשורת רגועה ולא ביקורתית."],
+   ["מכתב סיכום — צידה לדרך","מתן דוח או מכתב קצר וברור שההורים יוכלו להציג בחדר המיון או לגורם המטפל הבא — וגם כשאין הפניה למיון, מסירת סיכום כתוב של ההמלצות, רמת ההשגחה ועותק מתוכנית הביטחון."]]}]}
+ ]},
+{n:6, short:"סגירת מעגל", card:"תיעוד במערכת משפח״ה, דיווח חזרה לגורם המפנה בביה״ס, העברת מקל והגדרת תוכנית מעקב.",
+ title:"תיעוד, דיווח וסגירת מעגל מערכתית", sub:"דוח מסכם בחמישה סעיפים, מסמכי החובה בתיק משפח״ה, העברת מקל ומעקב שנתי בביה״ס.",
+ tabs:[
+ {key:"report", label:"דוח מסכם ותיעוד", sections:[
+  {type:"list", title:"מבנה הדוח המסכם — חמישה סעיפים", items:[
+   ["רקע והפניה","פרטים טכניים מזהים, נסיבות ההפניה והטריגר המיידי שהוביל להערכה."],
+   ["אנמנזה וראיון על בסיס סולם קולומביה","פירוט השאלות ההדרגתיות וסולם קולומביה, אפיון המחשבות והכוונה, ומיפוי מדויק של גורמי סיכון מול גורמי חוסן."],
+   ["התרשמות המעריך","סטטוס מנטלי במהלך הפגישה — אפקט וקשר עין — ותיאור האינטואיציה הקלינית וההעברה הנגדית."],
+   ["סיכום חומרת המסוכנות","שקלול סופי וברור של רמת הסיכון, כולל דירוג 1 עד 5 על בסיס מודל ג׳וינר — תחושת נטל נתפסת וחוסר שייכות מסוכלת."],
+   ["המלצות אופרטיביות","פירוט תוכנית הביטחון, המלצות טיפול והשגחה, והפניות נדרשות לפסיכיאטר או לרווחה."]]},
+  {type:"list", letters:true, title:"ארבעת מסמכי החובה בתיק משפח״ה", items:[
+   ["טופס ההפניה המקורי מבית הספר","העוגן הקליני והמשפטי שפתח את תהליך ההערכה בשפ״ח."],
+   ["טופס הסכמת הורים וויתור סודיות","חתום על ידי ההורים לפני תחילת פגישת ההערכה."],
+   ["דוח סיכום הערכת הסיכון במלואו","מתועד באופן מלא ומיידי בתיק התלמיד/ה במערכת משפח״ה."],
+   ["טופס דיווח מקוון למעקב עבור רכז האובדנות של השפ״ח","דיווח מובנה לצורך בקרה, ליווי ומעקב שוטף בשירות."]]}]},
+ {key:"closure", label:"העברת מקל וסגירת מעגל", sections:[
+  {type:"callout", red:true, title:"העברת מקל — מפסיכולוג/ית תורן לפסיכולוג/ית המסגרת", text:"במידה וההערכה בוצעה על ידי פסיכולוג/ית תורן מחוץ לשעות, קיימת חובת העברת המידע המלא לפסיכולוג/ית המסגרת להמשך ליווי מערכתי."},
+  {type:"list", title:"סגירת המעגל המערכתי מול בית הספר", items:[
+   ["עדכון הגורם המפנה","חובה לעדכן את היועצת והמנהלת במסקנת ההערכה בשורה התחתונה — ללא חשיפת פרטי טיפול אינטימיים."],
+   ["ניהול סיכונים בשגרה","אם נקבעה חזרה לשגרה — תיווך המלצות הפסיכיאטר וקביעת גבולות ההשגחה בין כותלי בית הספר."],
+   ["מעקב חינוכי שוטף לאורך שנה","בית הספר נדרש לנהל מעקב שוטף לאורך שנה מיום האירוע לווידוא תפקוד ובטיחות."],
+   ["תמיכה חינוכית ופיזור חרדה בקרב הצוות","פיזור חרדה בקרב המורים ושבירת המיתוס של ״לא להעיר שדים מרבצם״ — הכוונה לשיח מוגן ובריא."],
+   ["מגע אכפתי — קשר יזום לאחר ההערכה","שיחת טלפון או הודעה יזומה קצרה להורים או לתלמיד/ה ימים ספורים לאחר ההערכה — ובמיוחד אם לא הגיעו לפגישת המשך — לשמירה על רצף טיפולי ותחושת שייכות."]]}]}
+ ]}
+];
+
+const RULES = [
+ ["אם יש ספק, אין ספק","תמיד מחמירים ומבצעים הערכה. עדיפה אזעקת שווא על פני פספוס קטלני."],
+ ["סדר היררכי","עבודה לפי רצף הפרוטוקול: הערכה קלינית, ניתוח שרשרת, בניית תוכנית ביטחון מדרגית ושיחת משוב."],
+ ["אל תישארו לבד","העברתם הערכה קשה? התייעצו מיד בזמן אמת וסמכו על ההדרכה שלכם כרשת ביטחון."],
+ ["תקווה ככלי קליני","המפגש האמפתי, המובנה והמקצועי איתכם הוא פעמים רבות תחילת ההצלה והתקווה עבור ילד שאיבד את הדרך."]];
+
+const MATRIX = [
+ ["לא קיים סיכון — אפסי","ללא מחשבות והיסטוריה","אין מחשבות אובדניות לזיהוי, אין היסטוריה של ניסיונות וקיימים מעט גורמי סיכון.","דיון על אסטרטגיות התמודדות בשעת מצוקה והפניה לקבלת תמיכה סביבתית ורגשית בביה״ס."],
+ ["רמת סיכון נמוכה","מחשבות קלות ללא כוונה","מחשבות בתדירות ובעוצמה נמוכה, ללא תוכנית או כוונה, שליטה עצמית טובה וקיום גורמי חוסן מגנים.","הערכה לגבי קבלת עזרה, דיון על כוחות, יידוע הילד וההורים על אפשרות פנייה למיון כגיבוי חירום, מעקב וניטור."],
+ ["רמת סיכון בינונית","מחשבות תכופות ללא כוונת ביצוע","מחשבות בתדירות גבוהה או ספציפיות, אך ללא כוונת ביצוע. קיימים סימפטומים פסיכיאטריים לצד שליטה עצמית טובה ומספר גורמי מגן.","הפניה לטיפול בשפ״ח או במרפאה, עירוב בני משפחה, בניית תוכנית ביטחון, יצירת מערכות תמיכה וקביעת רמת השגחה."],
+ ["רמת סיכון חמורה / קיצונית","כוונה, תוכנית ונגישות","מחשבות ספציפיות בתדירות גבוהה, קיום כוונה ותוכנית ברורה, זמינות לאמצעים, קושי ניכר בשליטה עצמית או ניסיונות עבר.","הערכה פסיכיאטרית דחופה — הפניה למיון, ליווי צמוד והשגחה מלאה ללא פשרות."]];
+
+const FACTORS = [
+ ["רקע קליני והיסטוריה","מנבאים מרכזיים","ניסיון אובדני בעבר — הגורם המנבא החזק ביותר, דיכאון, פגיעה עצמית לא אובדנית, פגיעה מינית בעבר, או התחלת טיפול תרופתי נוגד דיכאון בשבועות הראשונים.","תקופת רגיעה ממושכת ללא אובדנות, שיתוף פעולה בטיפול וניסיון קודם מוצלח בהתמודדות עם משברים."],
+ ["חוויה פנימית וויסות","כאב נפשי ותקווה","חוסר אונים וייאוש, כאב נפשי בלתי נסבל, קושי אדיר לשאת תסכול, אימפולסיביות ושליטה עצמית לקויה.","יכולת להבעה רגשית, פנייה יזומה לעזרה ותוכניות מוגדרות ומשמעותיות לעתיד."],
+ ["חברתי וזהותי","קבוצות פגיעות ושייכות","מגדר זכר, נטייה מינית להט״ב כגורם פגיעות חברתי וסביבתי, בדידות סובייקטיבית, בריונות ובריונות ברשת בקרב נפגעים ופוגעים כאחד, ושימוש בחומרים.","קשר קרוב ומיטיב עם מבוגר משמעותי אחד לפחות, תחושת שייכות, קבוצת שווים תומכת ואקלים חינוכי מגן."],
+ ["מצבי ומשברי","טריגרים וזמינות","אובדן או טריגר משברי אקוטי כגון פרידה, שיימינג או הדבקה חברתית, ונגישות לאמצעים קטלניים בבית.","הרחקת אמצעים מיידית, משפחה מגויסת ותומכת ורצף טיפולי פעיל."]];
+
+const TOOLS = [
+ {key:"columbia", label:"סולם קולומביה"},{key:"chain", label:"ניתוח שרשרת"},
+ {key:"safety", label:"תוכנית ביטחון"},{key:"questionnaires", label:"שאלונים משלימים"}];
+
+const COLUMBIA = {
+ A:{label:"ציר א׳ • חשיבה", sections:[
+  {type:"list", title:"שאלות הסינון הראשוני — 1 ו־2", items:[
+   ["רצון להיות מת — מחשבות פסיביות","משאלת מוות ללא כוונה אקטיבית לפעול.","״האם איחלת לעצמך למות או ללכת לישון ולא להתעורר?״"],
+   ["מחשבות אובדניות פעילות לא ספציפיות","מחשבות ממשיות על להרוג את עצמו, ללא אמצעים, כוונה או תוכנית.","״האם היו לך ממש מחשבות להתאבד או להרוג את עצמך?״"]]},
+  {type:"callout", title:"כלל הסינון הקליני", text:"אם התשובה לשאלה 2 היא לא — מדלגים על שאלות 3 עד 5 ועוברים ישירות לציר ג׳ על התנהגות אובדנית. אם התשובה לשאלה 2 היא כן — ממשיכים לשאלות 3 עד 5."},
+  {type:"list", start:3, title:"שאלות ההעמקה — 3 עד 5", items:[
+   ["מחשבות פעילות עם שיטה — ללא כוונת ביצוע","מחשבות על איך היה מתאבד, למשל כדורים או קפיצה, אך ללא כוונה לפעול.","״האם חשבת איך היית עושה את זה?״"],
+   ["מחשבות פעילות עם כוונה מסוימת — ללא תוכנית מפורטת","כוונה מסוימת לבצע את המעשה, אך עדיין ללא תוכנית ספציפית ומפורטת.","״האם היו לך מחשבות כאלה והייתה לך איזושהי כוונה לפעול לפיהן?״"],
+   ["כוונה ותוכנית מוגדרת ומפורטת","המצב המסוכן ביותר: יש לו את הדרך, הזמן, המקום והאמצעים יחד עם כוונת ביצוע.","״האם תכננת או התחלת לתכנן את הפרטים של איך ומתי לעשות זאת, והאם בכוונתך להוציא זאת לפועל?״"]]}]},
+ B:{label:"ציר ב׳ • עוצמה", sections:[
+  {type:"intensity"},
+  {type:"list", title:"", items:[
+   ["תדירות המחשבות","כמה פעמים בשבוע או ביום המחשבות מופיעות — ממחשבה נדירה ועד מחשבות יומיומיות ובלתי פוסקות."],
+   ["משך המחשבות","כמה זמן נמשכת המחשבה כשהיא מופיעה — משניות חולפות ועד שעות ממושכות ללא הפוגה."],
+   ["יכולת שליטה","עד כמה הילד/ה מסוגלים להסיח את הדעת ולהרחיק את המחשבה כשהם מנסים."],
+   ["גורמים מרתיעים","עד כמה גורמי מגן כגון משפחה, אמונה או פחד מכאב בולמים מעבר לפעולה."],
+   ["סיבות למחשבה","הבחנה בין רצון להשיג הקלה מכאב נפשי בלתי נסבל לבין מניעים בין-אישיים."]]}]},
+ C:{label:"ציר ג׳ • התנהגות", sections:[
+  {type:"list", start:6, title:"שאלת הבירור ההתנהגותי — שאלה 6", items:[
+   ["בירור התנהגות אובדנית — בעבר ולאחרונה","שאלת חובה בכל הערכה, גם אם ניתנה תשובה שלילית לשאלות 1 ו־2 בציר א׳. מבררים האם בוצעה פעולה בפועל או נעשו צעדי הכנה לקראת פגיעה עצמית מתוך כוונה למות.","״האם אי-פעם עשית משהו, התחלת לעשות משהו או התכוננת לעשות משהו כדי לסיים את חייך?״"]]},
+  {type:"list", title:"קטגוריות ההתנהגות ואבחנה מבדלת", items:[
+   ["ניסיון אובדני שהושלם","פעולה שנעשתה מתוך כוונה חלקית או מלאה למות, גם אם לא נגרם נזק רפואי בפועל."],
+   ["ניסיון אובדני שסוכל על ידי גורם חיצוני","האדם החל לבצע את הפעולה, אך גורם חיצוני עצר אותו לפני שהמעשה התרחש — למשל הורה שנכנס לחדר או עצירה על ידי אדם אחר."],
+   ["ניסיון אובדני שהופסק על ידי האדם עצמו","האדם החל בצעדים לקראת ביצוע המעשה, אך עצר את עצמו ברגע האחרון. לדוגמה: נער שרב עם אביו בנסיעה והניח יד על ידית דלת הרכב מתוך מחשבה לקפוץ, אך התלבט והחזיר את ידו לפני שפתח את הדלת."],
+   ["התנהגות הכנה","צעדים מוקדמים לקראת ניסיון אובדני כגון איסוף כדורים, חיפוש אמצעי, כתיבת מכתב פרידה או מסירת חפצים אישיים. מחקרי קולומביה מראים כי חלק ניכר מהמקרים שבסיכון מתגלים דווקא דרך בירור ניסיונות שנקטעו והתנהגות הכנה."],
+   ["פגיעה עצמית לא אובדנית","פגיעה מכוונת בשלמות הגוף כגון חתכים או שריטות שנועדה לפרוק מתח ולווסת כאב נפשי — ללא כל כוונה למות. מחייבת הבחנה מדויקת כדי להתאים את המענה הטיפולי."]]}]}
+};
+
+const CHAIN = [
+ ["טריגר","אירוע מצית","האירוע החיצוני או הפנימי שהצית את השרשרת — למשל ריב עם הורים, הודעה פוגענית ברשת, דחייה חברתית או תחושת כישלון.","״מה בדיוק קרה רגע לפני שהרגשת שהכל מתהפך?״"],
+ ["מחשבה","פרשנות","הפרשנות האוטומטית שניתנה לאירוע — לעיתים מתוך ראיית מנהרה וחוסר תקווה כגון ״אין לי מוצא״ או ״עדיף בלעדיי״.","״איזו מחשבה עברה לך בראש באותה שנייה?״"],
+ ["רגש","גל רגשי","הגל הרגשי שהתעורר בעקבות המחשבה — כאב נפשי עמוק, בושה, השפלה, ייאוש, בדידות או כעס מציף.","״איזה רגש היה הכי חזק אצלך באותו רגע?״"],
+ ["תחושה גופנית","איתות גופני","הביטוי הפיזי של המצוקה בגוף — מחנק בגרון, לחץ בחזה, דופק מואץ, רעד או אי-שקט קיצוני. זו נקודת מפתח לעצירה וויסות.","״איפה הרגשת את זה בגוף, ואיך הגוף אותת לך שמשהו קורה?״"],
+ ["התנהגות אובדנית","פעולה","הפעולה שננקטה בניסיון להפסיק את הכאב הנפשי כאשר חסרה מיומנות ויסות בנקודת השיא.","״מה עשית או כמעט עשית כדי להפסיק את הכאב?״"],
+ ["תוצאה","השלכה","מה קרה מיד לאחר מכן בסביבה ובתוך הילד/ה — תגובת ההורים, הקלה זמנית או החמרה במצוקה.","״מה קרה אחרי כן, ואיך הסביבה הגיבה?״"]];
+
+const SAFETY = [
+ ["זיהוי הטריגר וסימני האזהרה","זיהוי מוקדם של נורות האזהרה האישיות מאפשר להפעיל את התוכנית לפני שהחשיבה מצטמצמת לראיית מנהרה.","״בוא נרשום יחד אילו מחשבות, תחושות בגוף או אירועים הם הסימן שלך שמתחיל גל קשה וצריך לפתוח את התוכנית.״","להכיר את סימני האזהרה המוקדמים של הילד/ה ולהציע תמיכה שקטה ולא חודרנית כשהם מופיעים."],
+ ["אסטרטגיות התמודדות פנימיות","פעולות הרגעה והסחת דעת שהנער/ה יכולים לבצע בעצמם מסייעות לצלוח את שיא הגל הדחפי.","״מה עזר לך בעבר להוריד קצת את העוצמה כשאתה לבד בחדר? בוא נבחר שתיים או שלוש פעולות מדויקות שקל לבצע.״","לאפשר מרחב בטוח לביצוע הפעולות המרגיעות שסוכמו ולעודד אותן ללא ביקורת."],
+ ["תמיכה חברתית ומקומות בטוחים","שהייה בסביבה אנושית בטוחה שוברת את הבדידות הסובייקטיבית ומסיחה את הדעת מהכאב.","״עם איזה חבר או חברה נעים לך להיות כדי להסיח את הדעת, ולאיזה מקום בטוח אפשר לצאת כשקשה בבית?״","לסייע בהסעה או בתיאום מפגש חברתי בטוח מבלי להטיל על החברים אחריות טיפולית."],
+ ["פנייה להורים או למבוגר משמעותי חלופי","חיבור לדמות התקשרות מבוגרת מספק עוגן של ביטחון והשגחה בזמן אמת.","״למי מההורים תוכל לגשת ולהגיד שקשה לך עכשיו? ואם ההורים לא זמינים באותו רגע, מי המבוגר הנוסף שנרשום כאן?״","להיות זמינים, להקשיב ללא הטפות מוסר ולהודות לילד/ה על שפנו לעזרה."],
+ ["גורמי מקצוע וקווי חירום זמינים","נגישות מיידית לאנשי מקצוע ולקווי סיוע 24/7 מונעת תחושת התמלכדות וחוסר אונים.","״נשמור יחד בנייד את המספר שלי, של היועצת ושל ער״ן 1201 וסה״ר, כדי שתדע שתמיד יש מענה אנושי מיידי.״","לשמור את מספרי החירום בהישג יד ולהימנע משיפוטיות אם הילד/ה בוחרים לפנות לקו סיוע."],
+ ["שמירה על סביבה בטוחה ופנייה למיון","הרחקת אמצעים קטלניים והגדרת קו אחרון ברור מגינות על חיי הילד/ה כשהמצוקה אינה נרגעת.","״המסר שלנו ברור: אנחנו עושים הכל לפי הסדר של הצעדים האלה לפני שמגיעים לפגיעה בעצמנו או לפנייה למיון.״","לנעול תרופות, לפנות אמצעים מסוכנים מהבית ולהסיע מיד למיון אם הסיכון אינו פוחת."]];
+
+const QUESTIONNAIRES = [
+ ["PHQ-A / PHQ-9","שאלון איתור דיכאון למתבגרים","איתור וכימות תסמיני דיכאון בשבועיים האחרונים, כולל פריט 9 הבוחן מחשבות על מוות או פגיעה עצמית.","משמש ככלי סינון משלים בלבד ואינו מחליף ראיון קליני מלא או העברת סולם קולומביה."],
+ ["CDI","שאלון דיכאון לילדים ונוער","הערכת תסמיני דיכאון, דימוי עצמי, אנהדוניה ותפקוד רגשי בגילאי 7 עד 17.","מתאים להשלמת התמונה הקלינית בילדים צעירים יותר ובמתבגרים כחלק מאבחון או הערכה."],
+ ["BHS — שאלון חוסר תקווה","מנבא מרכזי לאובדנות","מדידת מידת הפסימיות והאמונה שהעתיד לא יוכל להשתפר — אחד המנבאים הפסיכולוגיים החריפים ביותר לאובדנות.","ציון גבוה מחייב העמקה מיידית בבירור האובדני ובניית מעטפת תמיכה ותקווה."],
+ ["MAST — משיכה ודחייה לחיים ולמוות","מיפוי האמביוולנטיות","בחינת ארבעת הכוחות הפועלים בנפש: משיכה לחיים, דחייה מהחיים, משיכה למוות ודחייה מהמוות.","מסייע לזהות את מוקדי החיבור לחיים לצד מקורות הכאב בשיח מוטיבציוני."],
+ ["SBQ-ASC — התאמה לאוטיזם","דגשים לתקשורת מילולית וקונקרטית","התאמת שאלות הערכת הסיכון לאוכלוסייה האוטיסטית בשל שונות בהבנת ניסוחים מופשטים או מטאפוריים.","יש להשתמש בשפה בהירה, ישירה וקונקרטית ולוודא הבנה מילולית מדויקת של כל שאלה."]];
+
+/* ---------- rendering ---------- */
+const LETTERS = ["א","ב","ג","ד","ה","ו"];
+const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function renderSection(s){
+  if(s.type==="list"){
+    const start = s.start || 1;
+    return (s.title?`<h2 class="sec">${esc(s.title)}</h2>`:"") + `<div class="list">` + s.items.map((it,i)=>`
+      <div class="item"><div class="num">${s.letters?LETTERS[i]:start+i}</div><div>
+        <h4>${esc(it[0])}</h4><p>${esc(it[1])}</p>
+        ${it[2]?`<div class="quote"><small>${esc(it[3]||"ניסוח מומלץ בשיחה")}</small><div>${esc(it[2])}</div></div>`:""}
+      </div></div>`).join("") + `</div>`;
+  }
+  if(s.type==="callout") return `<div class="callout ${s.red?"red":""}"><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`;
+  if(s.type==="tool") return `<div class="tool-card"><div><small>כלי עבודה משלים</small><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div><a class="btn" href="${s.href}">${esc(s.cta)} ←</a></div>`;
+  if(s.type==="next") return `<div style="margin-top:22px"><a class="btn dark" href="${s.href}">${esc(s.label)} ←</a></div>`;
+  if(s.type==="redlines") return `<h2 class="sec">הקווים האדומים — מתי חובה להפנות למיון פסיכיאטרי</h2>
+    <div class="redlines"><p class="lead">חצייה של אחד מהקווים מחייבת הפניה מיידית למיון פסיכיאטרי</p><div class="cards">
+      <div class="c"><h4>חומרת רמת הסיכון</h4><p>כאשר המטריצה האבחנתית מאבחנת סיכון ברמה חמורה או קיצונית.</p></div>
+      <div class="c"><h4>חלון זמן אקוטי של 48 שעות</h4><p>כאשר התרחש ניסיון אובדני ממשי ב־48 השעות האחרונות — מחייב הנחיית פסיכיאטר.</p></div>
+      <div class="c"><h4>זמינות ואובדן שליטה</h4><p>כאשר ישנה תוכנית קונקרטית, נגישות לאמצעים קטלניים וקושי קיצוני בשליטה עצמית של הנער/ה.</p></div>
+    </div></div>`;
+  if(s.type==="matrix") return `<h2 class="sec">המטריצה האבחנתית — ארבע רמות סיכון</h2>
+    <table class="mx"><thead><tr><th>סימפטומים וממצאים</th><th>המלצות אופרטיביות</th></tr></thead><tbody>` +
+    MATRIX.map((r,i)=>`<tr class="lvl l${i}"><td colspan="2">${esc(r[0])}<span>${esc(r[1])}</span></td></tr><tr class="l${i}"><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("") + `</tbody></table>`;
+  if(s.type==="factors") return `<h2 class="sec">משוואת ההערכה — שקילת סיכון מול חוסן</h2>
+    <table class="mx"><thead><tr><th>גורמי סיכון</th><th>גורמי חוסן</th></tr></thead><tbody>` +
+    FACTORS.map(r=>`<tr class="lvl"><td colspan="2">${esc(r[0])}<span>${esc(r[1])}</span></td></tr><tr><td style="border-inline-start:6px solid #d9534f">${esc(r[2])}</td><td style="border-inline-start:6px solid #9cc5a5">${esc(r[3])}</td></tr>`).join("") + `</tbody></table>`;
+  if(s.type==="intensity") return `<h2 class="sec">חמשת ממדי העוצמה בסולם קולומביה <span class="pill">סף חומרה: 20+ / 25</span></h2>
+    <div class="callout" style="margin-top:0;margin-bottom:18px"><p>כל ממד מדורג בין <b>1</b> (עוצמה נמוכה ושליטה טובה) לבין <b>5</b> (עוצמה מציפה ללא שליטה).</p>
+    <div class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>`;
+  return "";
+}
+
+function sidebar(route){
+  const st = STATIONS.map(s=>`<a class="side-link ${route.kind==="s"&&route.n==s.n?"active":""}" href="#/s/${s.n}"><span class="n">${s.n}</span>${esc(s.short)}</a>`).join("");
+  const tl = TOOLS.map(t=>`<a class="side-link ${route.kind==="t"&&route.key==t.key?"active":""}" href="#/t/${t.key}"><span class="n">•</span>${esc(t.label)}</a>`).join("");
+  document.getElementById("side").innerHTML = `<a class="side-home" href="#/">🗺️ מפת התהליך</a>
+    <div class="side-label">שלבי העבודה</div>${st}<div class="side-label">ארגז כלים קליני</div>${tl}
+    <div class="side-foot">כלי עבודה קליני פנימי — הערכת סיכון והתערבות באובדנות · שפ״ח שדרות</div>`;
+}
+
+function home(){
+  return `<section class="hero"><div class="kicker">שירות פסיכולוגי חינוכי • שדרות</div>
+    <h1>הערכת סיכון והתערבות באובדנות</h1>
+    <p>מדריך עבודה קליני למתמחות ומתמחים — מרגע קליטת הפנייה מבית הספר ועד לסגירת המעגל.</p>
+    <a class="btn" href="#/s/1">התחל בשלב 1 ←</a></section>
+    <h2 class="sec">שלבי ההתערבות לפי סדר הפעולה</h2>
+    <div class="grid g3">${STATIONS.map(s=>`<a class="stage-card" href="#/s/${s.n}"><div class="badge">${s.n}</div><h3>${esc(s.short)}</h3><p>${esc(s.card)}</p></a>`).join("")}</div>
+    <h2 class="sec">מצפן המתמחה — ארבעה כללי זהב</h2>
+    <div class="grid g2">${RULES.map((r,i)=>`<div class="rule"><div class="badge">${i+1}</div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join("")}</div>`;
+}
+
+function station(n, view){
+  const s = STATIONS.find(x=>x.n==n) || STATIONS[0];
+  const tab = s.tabs.find(t=>t.key===view) || s.tabs[0];
+  const stepper = `<nav class="stepper">${STATIONS.map(x=>`<a class="${x.n==s.n?"active":""}" href="#/s/${x.n}">${x.n}</a>`).join("")}</nav>`;
+  const tabs = s.tabs.length>1 ? `<nav class="tabs">${s.tabs.map(t=>`<a class="${t===tab?"active":""}" href="#/s/${s.n}/${t.key}">${esc(t.label)}</a>`).join("")}</nav>` : "";
+  return stepper + tabs + `<h1 class="page-title">${esc(s.title)}</h1><p class="page-sub">${esc(s.sub)}</p>` + tab.sections.map(renderSection).join("");
+}
+
+let chainIdx = 0, chainStop = false, safetyIdx = 0;
+
+function toolPage(key, sub){
+  const tabs = `<nav class="tabs">${TOOLS.map(t=>`<a class="${t.key===key?"active":""}" href="#/t/${t.key}">${esc(t.label)}</a>`).join("")}</nav>`;
+  if(key==="columbia"){
+    const ax = COLUMBIA[sub] ? sub : "A";
+    return tabs + `<h1 class="page-title">סולם קולומביה</h1><nav class="tabs">${Object.entries(COLUMBIA).map(([k,v])=>`<a class="${k===ax?"active":""}" href="#/t/columbia/${k}">${esc(v.label)}</a>`).join("")}</nav>` + COLUMBIA[ax].sections.map(renderSection).join("");
+  }
+  if(key==="chain") return tabs + `<h1 class="page-title">ניתוח שרשרת</h1><p class="page-sub">מפת השרשרת הקלינית — מהטריגר ועד התוצאה</p>
+    <div class="nav-row" style="margin:0 0 14px"><span></span><button class="btn ghost" onclick="chainStop=!chainStop;render()">${chainStop?"הצג רצף מלא":"הדגם עצירה ב־04"}</button></div>
+    <div class="chain" id="chain"></div>` + renderSection({type:"list", title:"מטרות הכלי בהערכת הסיכון", items:[
+      ["ניתוח מיקרו-רזולוטיבי בזמן אמת","פירוק האירוע להילוך איטי תוך כדי ההערכה כדי להבין מה הוביל למה."],
+      ["עשיית סדר בכאוס","התהליך מייצר רצף הגיוני עבור המטופל: מה שנחווה כהתקף פתאומי מקבל מבנה של סיבה ותוצאה."],
+      ["היעד הקליני — איתור מיומנות הוויסות החסרה","זיהוי מדויק של החוליה בשרשרת שבה חסרה מיומנות ויסות, כדי לבנות סביבה את תוכנית הביטחון והטיפול."]]});
+  if(key==="safety") return tabs + `<h1 class="page-title">תוכנית ביטחון</h1><p class="page-sub">שישה צעדים מדורגים — רציונל, ניסוח מול הילד/ה ותפקיד ההורים</p><div id="safety"></div>`;
+  if(key==="questionnaires") return tabs + `<h1 class="page-title">שאלונים משלימים להערכת סיכון</h1>
+    <p class="page-sub">שאלוני דיווח עצמי מסייעים להעמיק את התמונה הקלינית, אך אינם מחליפים שיחה ישירה והעברת סולם קולומביה.</p>
+    <table class="mx" style="margin-top:20px"><thead><tr><th>מטרה קלינית</th><th>דגשים להעברה</th></tr></thead><tbody>` +
+    QUESTIONNAIRES.map(q=>`<tr class="lvl"><td colspan="2"><bdi>${esc(q[0])}</bdi><span>${esc(q[1])}</span></td></tr><tr><td>${esc(q[2])}</td><td>${esc(q[3])}</td></tr>`).join("") + `</tbody></table>`;
+  return "";
+}
+
+function drawChain(){
+  const el = document.getElementById("chain"); if(!el) return;
+  let h = "";
+  CHAIN.forEach((c,i)=>{
+    if(i===4) h += chainStop
+      ? `<div class="window stop">נקודת ויסות — השרשרת נקטעה בחוליה 04<p>זיהוי האיתות הגופני והפעלת מיומנות ויסות בולמים את המעבר להתנהגות אובדנית.</p></div>`
+      : `<div class="window">חלון התערבות לעצירה וויסות · בין חוליה 04 ל־05</div>`;
+    const open = i===chainIdx, blocked = chainStop && i>=4;
+    h += `<button class="link ${open?"open":""} ${blocked?"blocked":""}" onclick="chainIdx=${i};drawChain()">
+      <span class="ln">0${i+1}</span><div style="flex:1"><h4>${esc(c[0])} <span class="tag">• ${esc(c[1])}${blocked?(i===4?" · נחסם":" · נמנע בעצירה"):""}</span></h4>
+      ${open?`<div class="body"><p style="margin:0">${esc(c[2])}</p><div class="quote"><small>שאלה מנחה בשיחה</small><div>${esc(c[3])}</div></div>
+      <div class="nav-row"><span style="color:var(--muted);font-size:15px">חוליה ${i+1} מתוך 6</span><span>
+        <span class="btn ghost" style="padding:8px 16px" onclick="event.stopPropagation();chainIdx=Math.max(0,${i-1});drawChain()">→ הקודמת</span>
+        <span class="btn dark" style="padding:8px 16px" onclick="event.stopPropagation();chainIdx=Math.min(5,${i+1});drawChain()">הבאה ←</span></span></div></div>`:""}
+      </div></button>`;
+  });
+  el.innerHTML = h;
+}
+
+function drawSafety(){
+  const el = document.getElementById("safety"); if(!el) return;
+  const s = SAFETY[safetyIdx];
+  el.innerHTML = `<div class="dots">${SAFETY.map((_,i)=>`<button class="${i<=safetyIdx?"on":""}" aria-label="צעד ${i+1}" onclick="safetyIdx=${i};drawSafety()"></button>`).join("")}</div>
+   <div class="step-card"><div class="big">0${safetyIdx+1}</div><h3>${esc(s[0])} <span style="font-size:17px;color:var(--muted);font-weight:500">· ${safetyIdx+1} / 6</span></h3>
+   <div class="blk a"><small>רציונל קליני</small>${esc(s[1])}</div>
+   <div class="blk b"><small style="color:var(--muted)">ניסוח מומלץ מול הילד/ה</small>${esc(s[2])}</div>
+   <div class="blk c"><small>תפקיד ההורים בצעד זה</small>${esc(s[3])}</div>
+   <div class="nav-row"><button class="btn ghost" ${safetyIdx===0?"disabled style='opacity:.4'":""} onclick="safetyIdx--;drawSafety()">→ הצעד הקודם</button>
+   <button class="btn dark" ${safetyIdx===5?"disabled style='opacity:.4'":""} onclick="safetyIdx++;drawSafety()">הצעד הבא ←</button></div></div>`;
+}
+
+function parse(){
+  const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  if(p[0]==="s") return {kind:"s", n:+p[1]||1, view:p[2]};
+  if(p[0]==="t") return {kind:"t", key:p[1]||"columbia", sub:p[2]};
+  return {kind:"home"};
+}
+
+function render(){
+  const r = parse();
+  sidebar(r);
+  const app = document.getElementById("app"), fn = document.getElementById("footnav");
+  if(r.kind==="s"){
+    app.innerHTML = station(r.n, r.view);
+    const prev = r.n>1 ? `<a class="btn ghost" href="#/s/${r.n-1}">→ שלב ${r.n-1}</a>` : `<a class="btn ghost" href="#/">→ מפת התהליך</a>`;
+    const next = r.n<6 ? `<a class="btn dark" href="#/s/${r.n+1}">שלב ${r.n+1} ←</a>` : `<a class="btn dark" href="#/t/columbia">לארגז הכלים ←</a>`;
+    fn.innerHTML = prev + next; fn.hidden = false;
+    const s = STATIONS.find(x=>x.n==r.n); if(s) document.title = `שלב ${s.n}: ${s.short} — הערכת סיכון בשפ״ח שדרות`;
+  } else if(r.kind==="t"){
+    app.innerHTML = toolPage(r.key, r.sub); fn.hidden = true;
+    drawChain(); drawSafety();
+    const t = TOOLS.find(x=>x.key===r.key); if(t) document.title = `${t.label} — ארגז כלים קליני שפ״ח שדרות`;
+  } else {
+    app.innerHTML = home(); fn.hidden = true; document.title = "הערכת סיכון והתערבות באובדנות — שפ״ח שדרות";
+  }
+  document.querySelector("aside").classList.remove("open");
+}
+window.addEventListener("hashchange", ()=>{ render(); window.scrollTo(0,0); });
+render();
+</script>
+</body>
+</html>
