@@ -2,7 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b2c">
 <title>הערכת סיכון והתערבות באובדנות — שפ״ח שדרות</title>
 <meta name="description" content="מדריך עבודה קליני למתמחות ומתמחים — הערכת סיכון והתערבות באובדנות, שפ״ח שדרות">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +29,7 @@ aside{width:290px;flex-shrink:0;background:#eef1ea;border-inline-end:1px solid v
 .side-link.active{background:var(--green);color:#fff;border-color:var(--green)}
 .side-link.active .n{background:var(--lime);color:var(--green)}
 .side-foot{margin-top:auto;font-size:13px;color:var(--muted);padding:12px;border-top:1px solid var(--line)}
-.btn.menu-btn{display:none}
+.topbar,.backdrop{display:none}
 main{flex:1;min-width:0;padding:34px 40px 120px;max-width:1080px;margin:0 auto;width:100%}
 /* hero */
 .hero{background:var(--green);color:#fff;border-radius:28px;padding:48px 44px;position:relative;overflow:hidden}
@@ -116,20 +117,73 @@ table.mx{width:100%;border-collapse:separate;border-spacing:0;background:#fff;bo
 .foot-nav[hidden]{display:none!important}
 .foot-nav{position:fixed;bottom:0;inset-inline-end:0;inset-inline-start:290px;background:rgba(245,246,242,.95);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 40px;display:flex;justify-content:space-between;gap:12px}
 @media (max-width:900px){
-  aside{position:fixed;inset-inline-start:0;transform:translateX(100%);transition:.25s;z-index:20}
-  aside.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.2)}
-  .btn.menu-btn{display:inline-flex;position:fixed;top:12px;inset-inline-start:12px;z-index:30}
-  main{padding:70px 16px 110px}
+  body{font-size:17px}
+  .topbar{display:flex;position:sticky;top:0;z-index:15;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--green);color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  .tb-title{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;line-height:1.15}
+  .tb-title small{display:block;font-weight:500;font-size:13px;color:var(--lime)}
+  .tb-dot{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:18px}
+  .tb-menu{width:46px;height:46px;border-radius:12px;border:0;background:var(--lime);color:var(--green);font-size:24px;font-weight:800;cursor:pointer}
+  aside{position:fixed;inset-inline-start:0;top:0;width:min(86vw,320px);transform:translateX(105%);transition:transform .25s;z-index:40;padding-top:max(22px,env(safe-area-inset-top))}
+  aside.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .backdrop{position:fixed;inset:0;background:rgba(15,30,22,.45);z-index:35}
+  body.menu-open .backdrop{display:block}
+  body.menu-open{overflow:hidden}
+  .side-link{padding:12px;font-size:17px}
+  main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
   .g3,.g2,.redlines .cards{grid-template-columns:1fr}
-  .hero{padding:32px 24px}.hero h1{font-size:32px}
-  .foot-nav{inset-inline-start:0;padding:10px 16px}
-  .page-title{font-size:28px}
-  .mx thead{display:none}.mx td{display:block}
+  .grid{gap:10px}
+  /* home */
+  .hero{padding:26px 20px;border-radius:22px}.hero h1{font-size:30px;margin:6px 0 10px}.hero p{font-size:18px;margin-bottom:18px}
+  .hero .btn{width:100%;justify-content:center}
+  .stage-card,.rule{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:16px}
+  .stage-card .badge,.rule .badge{grid-row:1/3;margin:0;width:44px;height:44px}
+  .stage-card h3,.rule h3{margin:2px 0 2px;font-size:19px}
+  .stage-card p,.rule p{font-size:15.5px;line-height:1.55}
+  h2.sec{font-size:21px;margin:28px 0 12px;line-height:1.3}
+  h2.sec:before{height:22px;flex-shrink:0}
+  /* station */
+  .stepper{gap:4px;padding:4px;margin-bottom:10px;border-radius:14px}
+  .stepper a{padding:9px 0;font-size:17px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;gap:4px;margin-bottom:18px;border-radius:14px;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:0 0 auto;min-width:0;white-space:nowrap;padding:10px 14px;font-size:15.5px}
+  .page-title{font-size:26px}.page-sub{font-size:17px}
+  .list{padding:2px 16px;border-radius:16px}
+  .item{gap:12px;padding:16px 0}
+  .item .num{width:32px;height:32px;font-size:15px}
+  .item h4{font-size:18.5px;margin:2px 0 4px;line-height:1.35}
+  .item p{font-size:16.5px}
+  .quote{padding:10px 12px;margin-top:10px}.quote div{font-size:17px}
+  .callout{padding:16px}
+  .redlines{padding:16px}.redlines .cards{gap:10px}.redlines .c{padding:14px}
+  .tool-card{flex-direction:column;align-items:stretch;padding:20px;gap:14px}
+  .tool-card .btn{justify-content:center}
+  .mx thead{display:none}.mx td{display:block;padding:12px 14px;font-size:16px}
+  .mx tr.lvl td{font-size:17px;padding:10px 14px}
+  .mx tr.lvl td span{display:block;margin:2px 0 0;font-size:14px}
+  .mx tr:not(.lvl) td:nth-child(2){background:#fafbf8}
+  .mx tr:not(.lvl) td:nth-child(2):before{content:"המלצה:";display:block;font-weight:700;font-size:13px;color:var(--muted)}
+  .mx.fx tr:not(.lvl) td:nth-child(1):before{content:"גורמי סיכון";display:block;font-weight:700;font-size:13px;color:var(--red)}
+  .mx.fx tr:not(.lvl) td:nth-child(2):before{content:"גורמי חוסן";color:#2f7a45}
+  .mx.qs tr:not(.lvl) td:nth-child(1):before{content:"מטרה קלינית";display:block;font-weight:700;font-size:13px;color:var(--muted)}
+  .mx.qs tr:not(.lvl) td:nth-child(2):before{content:"דגשים להעברה"}
+  .link{padding:14px}.link .ln{width:30px;font-size:19px}.link h4{font-size:18px}
+  .link .nav-row{flex-wrap:wrap}
+  .step-card{padding:20px}.step-card .big{font-size:40px}.step-card h3{font-size:22px;margin-bottom:14px}
+  .blk{padding:12px 14px}
+  .nav-row .btn{padding:11px 16px;font-size:16px}
+  .foot-nav{inset-inline-start:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .foot-nav .btn{flex:1;justify-content:center;padding:13px 10px;font-size:16.5px}
 }
 </style>
 </head>
 <body>
-<button class="btn dark menu-btn" onclick="document.querySelector('aside').classList.toggle('open')">☰ תפריט</button>
+<header class="topbar">
+  <a class="tb-title" href="#/"><span class="tb-dot">🗺️</span><span>הערכת סיכון<small>שפ״ח שדרות</small></span></a>
+  <button class="tb-menu" aria-label="פתיחת תפריט" onclick="toggleMenu(true)">☰</button>
+</header>
+<div class="backdrop" onclick="toggleMenu(false)"></div>
 <div class="layout">
   <aside id="side"></aside>
   <main id="app"></main>
@@ -344,7 +398,7 @@ function renderSection(s){
     <table class="mx"><thead><tr><th>סימפטומים וממצאים</th><th>המלצות אופרטיביות</th></tr></thead><tbody>` +
     MATRIX.map((r,i)=>`<tr class="lvl l${i}"><td colspan="2">${esc(r[0])}<span>${esc(r[1])}</span></td></tr><tr class="l${i}"><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("") + `</tbody></table>`;
   if(s.type==="factors") return `<h2 class="sec">משוואת ההערכה — שקילת סיכון מול חוסן</h2>
-    <table class="mx"><thead><tr><th>גורמי סיכון</th><th>גורמי חוסן</th></tr></thead><tbody>` +
+    <table class="mx fx"><thead><tr><th>גורמי סיכון</th><th>גורמי חוסן</th></tr></thead><tbody>` +
     FACTORS.map(r=>`<tr class="lvl"><td colspan="2">${esc(r[0])}<span>${esc(r[1])}</span></td></tr><tr><td style="border-inline-start:6px solid #d9534f">${esc(r[2])}</td><td style="border-inline-start:6px solid #9cc5a5">${esc(r[3])}</td></tr>`).join("") + `</tbody></table>`;
   if(s.type==="intensity") return `<h2 class="sec">חמשת ממדי העוצמה בסולם קולומביה <span class="pill">סף חומרה: 20+ / 25</span></h2>
     <div class="callout" style="margin-top:0;margin-bottom:18px"><p>כל ממד מדורג בין <b>1</b> (עוצמה נמוכה ושליטה טובה) לבין <b>5</b> (עוצמה מציפה ללא שליטה).</p>
@@ -396,7 +450,7 @@ function toolPage(key, sub){
   if(key==="safety") return tabs + `<h1 class="page-title">תוכנית ביטחון</h1><p class="page-sub">שישה צעדים מדורגים — רציונל, ניסוח מול הילד/ה ותפקיד ההורים</p><div id="safety"></div>`;
   if(key==="questionnaires") return tabs + `<h1 class="page-title">שאלונים משלימים להערכת סיכון</h1>
     <p class="page-sub">שאלוני דיווח עצמי מסייעים להעמיק את התמונה הקלינית, אך אינם מחליפים שיחה ישירה והעברת סולם קולומביה.</p>
-    <table class="mx" style="margin-top:20px"><thead><tr><th>מטרה קלינית</th><th>דגשים להעברה</th></tr></thead><tbody>` +
+    <table class="mx qs" style="margin-top:20px"><thead><tr><th>מטרה קלינית</th><th>דגשים להעברה</th></tr></thead><tbody>` +
     QUESTIONNAIRES.map(q=>`<tr class="lvl"><td colspan="2"><bdi>${esc(q[0])}</bdi><span>${esc(q[1])}</span></td></tr><tr><td>${esc(q[2])}</td><td>${esc(q[3])}</td></tr>`).join("") + `</tbody></table>`;
   return "";
 }
@@ -456,7 +510,12 @@ function render(){
   } else {
     app.innerHTML = home(); fn.hidden = true; document.title = "הערכת סיכון והתערבות באובדנות — שפ״ח שדרות";
   }
-  document.querySelector("aside").classList.remove("open");
+  toggleMenu(false);
+  document.querySelectorAll(".tabs a.active").forEach(el=>el.scrollIntoView({block:"nearest",inline:"center"}));
+}
+function toggleMenu(open){
+  document.querySelector("aside").classList.toggle("open", open);
+  document.body.classList.toggle("menu-open", open);
 }
 window.addEventListener("hashchange", ()=>{ render(); window.scrollTo(0,0); });
 render();
