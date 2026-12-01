@@ -11,276 +11,363 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1B2140; --ink-2:#2A3160; --muted:#5B6380; --bg:#F4F5FA; --card:#fff; --line:#E3E6F1;
-  --c:#2E7CF6; --on:#fff;
-  --red:#D93A3A;
-  --fs-hero:clamp(36px,5.2vw,64px); --fs-title:clamp(30px,3.6vw,46px); --fs-h2:clamp(22px,2.1vw,28px);
-  --fs-h4:clamp(18px,1.45vw,21px); --fs-body:clamp(16.5px,1.15vw,18px); --fs-sm:14.5px;
-  --r-lg:28px; --r-md:20px; --r-sm:14px;
-  --tint:color-mix(in srgb,var(--c) 12%,#fff); --tint-2:color-mix(in srgb,var(--c) 6%,#fff); --c-deep:color-mix(in srgb,var(--c) 75%,#000);
+  --ink:#1B2140; --muted:#5B6380; --soft:#3A4160; --bg:#F4F5FA; --card:#fff; --line:#E3E6F1;
+  --c:#7A5AF8; --on:#fff; --red:#D93A3A; --green:#1E8A4C;
+  /* type scale: 1.2 ratio on mobile, ~1.25 on desktop */
+  --t-body:clamp(16.5px,.35vw + 15.2px,18px);
+  --t-sm:clamp(14px,.2vw + 13.3px,15px);
+  --t-h4:clamp(17.5px,.45vw + 16px,20px);
+  --t-h3:clamp(19px,.7vw + 16.6px,23px);
+  --t-h2:clamp(21px,.9vw + 18px,27px);
+  --t-h1:clamp(27px,1.9vw + 20.5px,40px);
+  --t-hero:clamp(34px,3.6vw + 21px,58px);
+  --r-xl:28px; --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --tint:color-mix(in srgb,var(--c) 12%,#fff); --tint-2:color-mix(in srgb,var(--c) 6%,#fff); --deep:color-mix(in srgb,var(--c) 72%,#000);
+  --shadow:0 1px 2px rgba(27,33,64,.06),0 8px 24px rgba(27,33,64,.06);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:'Assistant',system-ui,sans-serif;font-size:var(--fs-body);line-height:1.7;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,.rubik{font-family:'Rubik','Assistant',sans-serif;line-height:1.25;letter-spacing:-.005em}
+body{font-family:'Assistant',system-ui,sans-serif;font-size:var(--t-body);line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4,.rb{font-family:'Rubik','Assistant',sans-serif;line-height:1.25;letter-spacing:-.005em;margin:0}
+p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:8px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
 .layout{display:flex;min-height:100vh}
-
-/* ---------- sidebar: a vertical route ---------- */
-aside{width:300px;flex-shrink:0;background:#fff;border-inline-end:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
-.brand{display:flex;gap:12px;align-items:center;text-decoration:none;padding:4px 6px 22px}
-.brand-mark{width:46px;height:46px;border-radius:14px;background:conic-gradient(from 200deg,#EF5B3F,#F2A007,#0FA3A3,#7A5AF8,#2E7CF6,#22A55B,#EF5B3F);display:grid;place-items:center}
-.brand-mark:after{content:"";width:18px;height:18px;border-radius:50%;background:#fff}
-.brand b{font-family:Rubik;font-size:18px;display:block;line-height:1.2}
-.brand small{color:var(--muted);font-size:14px}
-.side-group{font-family:Rubik;font-weight:600;font-size:14px;color:var(--muted);margin:18px 8px 8px}
-.route{position:relative;display:flex;flex-direction:column;gap:2px}
+/* ---------- desktop sidebar ---------- */
+aside{width:296px;flex-shrink:0;background:#fff;border-inline-end:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;padding:2px 6px 16px}
+.mark{width:42px;height:42px;border-radius:13px;flex-shrink:0;background:conic-gradient(from 200deg,#EF5B3F,#F2A007,#0FA3A3,#7A5AF8,#2E7CF6,#22A55B,#EF5B3F);display:grid;place-items:center}
+.mark:after{content:"";width:16px;height:16px;border-radius:50%;background:#fff}
+.brand b{font-family:Rubik;font-size:17px;display:block;line-height:1.2}
+.brand small{color:var(--muted);font-size:13.5px}
+.search-btn{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;font-size:15.5px;text-align:right;margin-bottom:6px}
+.search-btn kbd{margin-inline-start:auto;font-family:inherit;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#fff}
+.grp{font-family:Rubik;font-weight:600;font-size:13.5px;color:var(--muted);margin:16px 8px 6px}
+.route{position:relative;display:flex;flex-direction:column}
 .route:before{content:"";position:absolute;inset-inline-start:23px;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(#EF5B3F,#F2A007,#0FA3A3,#7A5AF8,#2E7CF6,#22A55B);opacity:.35}
-.rl{position:relative;display:flex;align-items:center;gap:12px;padding:8px 8px;border-radius:14px;text-decoration:none;font-weight:600;font-size:16.5px}
-.rl .dot{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:Rubik;font-weight:700;font-size:15px;background:#fff;border:3px solid var(--k);color:var(--k);position:relative;z-index:1}
-.rl:hover{background:var(--bg)}
-.rl.active{background:color-mix(in srgb,var(--k) 12%,#fff)}
-.rl.active .dot{background:var(--k);color:var(--kon)}
-.tl{display:flex;align-items:center;gap:12px;padding:9px 8px;border-radius:14px;text-decoration:none;font-weight:600;font-size:16.5px}
-.tl .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 14%,#fff);font-size:16px}
-.tl:hover{background:var(--bg)}
-.tl.active{background:color-mix(in srgb,var(--k) 12%,#fff)}
-.side-foot{margin-top:auto;padding:16px 8px 0;font-size:13.5px;color:var(--muted);line-height:1.5}
-.topbar,.backdrop{display:none}
+.nl{position:relative;display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:13px;text-decoration:none;font-weight:600;font-size:16px}
+.nl .dot{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:Rubik;font-weight:700;font-size:14.5px;background:#fff;border:3px solid var(--k);color:var(--k);position:relative;z-index:1}
+.nl .ic{width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 14%,#fff);font-size:16px}
+.nl:hover{background:var(--bg)}
+.nl.active{background:color-mix(in srgb,var(--k) 12%,#fff)}
+.nl.active .dot{background:var(--k);color:var(--kon)}
+.side-foot{margin-top:auto;padding:14px 8px 0;font-size:13px;color:var(--muted);line-height:1.5}
 
-main{flex:1;min-width:0;padding:36px 44px 130px}
-.wrap{max-width:980px;margin:0 auto}
+main{flex:1;min-width:0;padding:32px 40px 120px}
+.wrap{max-width:1000px;margin:0 auto}
 
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:Rubik;font-weight:700;font-size:17px;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;background:var(--c);color:var(--on);transition:transform .15s}
+/* ---------- buttons, chips ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:Rubik;font-weight:600;font-size:16px;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;background:var(--c);color:var(--on);transition:transform .12s}
 .btn:active{transform:scale(.97)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.light{background:#fff;color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{padding:8px 16px;font-size:15px}
 .btn[disabled]{opacity:.35;pointer-events:none}
+.seg{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;scrollbar-width:none;margin-bottom:20px}
+.seg::-webkit-scrollbar{display:none}
+.seg a,.seg button{flex:1 0 auto;text-align:center;padding:10px 18px;border-radius:999px;text-decoration:none;font-family:Rubik;font-weight:600;font-size:15.5px;white-space:nowrap;color:var(--muted);border:0;background:none;cursor:pointer}
+.seg .on{background:var(--c);color:var(--on)}
+.seg.dark .on{background:var(--ink);color:#fff}
 
-/* ---------- home hero with route map ---------- */
-.hero{background:var(--ink);color:#fff;border-radius:36px;padding:52px 52px 30px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:520px;height:520px;inset-inline-start:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(122,90,248,.55),transparent 65%)}
-.hero:after{content:"";position:absolute;width:420px;height:420px;inset-inline-end:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(15,163,163,.5),transparent 65%)}
+/* ---------- home ---------- */
+.hero{background:var(--ink);color:#fff;border-radius:34px;padding:44px 48px 28px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:520px;inset-inline-start:-170px;top:-270px;border-radius:50%;background:radial-gradient(circle,rgba(122,90,248,.55),transparent 65%)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;inset-inline-end:-150px;bottom:-230px;border-radius:50%;background:radial-gradient(circle,rgba(15,163,163,.5),transparent 65%)}
 .hero>*{position:relative;z-index:1}
-.org{font-weight:600;color:#C9CEF0;font-size:17px;margin:0}
-.hero h1{font-size:var(--fs-hero);font-weight:800;margin:10px 0 14px;max-width:15ch;line-height:1.08}
-.hero p.lead{font-size:clamp(18px,1.6vw,22px);color:#DDE0F5;max-width:46ch;margin:0 0 8px}
-.map{width:100%;height:auto;display:block;margin:18px 0 10px}
+.org{font-weight:600;color:#C9CEF0;font-size:16px}
+.hero h1{font-size:var(--t-hero);font-weight:800;margin:8px 0 12px;max-width:15ch;line-height:1.08}
+.lead{font-size:clamp(17px,.6vw + 15px,21px);color:#DDE0F5;max-width:48ch}
+.map{width:100%;height:auto;display:block;margin:14px 0 6px}
 .map .trail{fill:none;stroke:rgba(255,255,255,.22);stroke-width:4;stroke-dasharray:2 12;stroke-linecap:round}
 .map .trail-c{fill:none;stroke:url(#g);stroke-width:6;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .3s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.map .node circle.halo{fill:currentColor;opacity:.22;transition:r .2s}
-.map .node:hover circle.halo,.map .node:focus circle.halo{r:40}
-.map .node circle.core{fill:currentColor;stroke:var(--ink);stroke-width:5}
-.map .node text.n{fill:#fff;font:800 24px Rubik;text-anchor:middle;dominant-baseline:central}
-.map .node text.lbl{fill:#fff;font:600 19px Rubik;text-anchor:middle}
 .map .node{cursor:pointer;outline:none}
-.hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.map .halo{fill:currentColor;opacity:.22;transition:r .2s}
+.map .node:hover .halo,.map .node:focus .halo{r:40}
+.map .core{fill:currentColor;stroke:var(--ink);stroke-width:5}
+.map .n{fill:#fff;font:800 24px Rubik;text-anchor:middle;dominant-baseline:central}
+.map .lbl{fill:#fff;font:600 19px Rubik;text-anchor:middle}
 .hero .btn{background:#fff;color:var(--ink)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 14px}
+.sec-h h2{font-size:var(--t-h2);display:flex;align-items:center;gap:12px}
+.sec-h h2:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--tint);flex-shrink:0}
+.sec-h .tools{display:flex;gap:6px}
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{background:#fff;border-radius:var(--r-lg);padding:20px 20px 22px;text-decoration:none;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s}
+.st:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--k)}
+.st:hover{transform:translateY(-2px)}
+.st .num{font-family:Rubik;font-weight:800;font-size:40px;line-height:1;color:var(--k)}
+.st h3{font-size:var(--t-h4);margin:8px 0 4px}
+.st p{color:var(--muted);font-size:15.5px;line-height:1.55}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rule{border-radius:var(--r-lg);padding:20px;background:color-mix(in srgb,var(--k) 11%,#fff)}
+.rule .ic{width:48px;height:48px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.rule h3{font-size:var(--t-h4);color:color-mix(in srgb,var(--k) 70%,#000);margin-bottom:4px}
+.rule p{color:var(--soft);font-size:15.5px;line-height:1.55}
 
-h2.sec{font-size:var(--fs-h2);font-weight:700;margin:52px 0 18px;display:flex;align-items:center;gap:12px}
-h2.sec:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px var(--tint);flex-shrink:0}
-
-/* stations overview */
-.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.st{--k:#000;background:#fff;border-radius:var(--r-md);padding:22px 22px 24px;text-decoration:none;position:relative;overflow:hidden;border:1px solid var(--line);transition:border-color .2s,transform .2s}
-.st:before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:var(--k)}
-.st:hover{border-color:var(--k);transform:translateY(-2px)}
-.st .num{font-family:Rubik;font-weight:800;font-size:44px;line-height:1;color:var(--k)}
-.st h3{font-size:var(--fs-h4);margin:10px 0 6px}
-.st p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
-
-/* golden rules */
-.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.rule{--k:#000;border-radius:var(--r-md);padding:26px;background:color-mix(in srgb,var(--k) 11%,#fff);display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
-.rule .ic{grid-row:1/3;width:56px;height:56px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:28px}
-.rule h3{margin:4px 0 0;font-size:var(--fs-h4);color:color-mix(in srgb,var(--k) 70%,#000)}
-.rule p{margin:0;color:#3A4160}
-
-/* ---------- station page ---------- */
-.steps{display:flex;align-items:center;margin:0 0 22px;padding:0 4px}
-.steps a{--k:#000;width:42px;height:42px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;text-decoration:none;font-family:Rubik;font-weight:700;font-size:17px;background:#fff;color:var(--k);box-shadow:inset 0 0 0 3px var(--k);transition:transform .2s}
+/* ---------- station header ---------- */
+.steps{display:flex;align-items:center;margin:0 0 18px;padding:0 4px}
+.steps a{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;text-decoration:none;font-family:Rubik;font-weight:700;font-size:16px;background:#fff;color:var(--k);box-shadow:inset 0 0 0 3px var(--k);transition:transform .2s}
 .steps a.done{background:color-mix(in srgb,var(--k) 18%,#fff)}
-.steps a.active{background:var(--k);color:var(--kon);transform:scale(1.18);box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 22%,transparent)}
+.steps a.on{background:var(--k);color:var(--kon);transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--k) 22%,transparent)}
 .steps i{flex:1;height:4px;border-radius:4px;background:var(--line);margin:0 6px}
 .steps i.done{background:linear-gradient(to left,var(--a),var(--b))}
+.ph{background:var(--tint);border-radius:var(--r-xl);padding:30px 34px;position:relative;overflow:hidden;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.ph .kick{font-family:Rubik;font-weight:600;color:var(--deep);font-size:15px}
+.ph h1{font-size:var(--t-h1);font-weight:800;margin:4px 0 8px}
+.ph p{font-size:clamp(16.5px,.4vw + 15px,19px);color:var(--soft);max-width:56ch}
+.ph .big{font-family:Rubik;font-weight:800;font-size:clamp(90px,9vw,150px);line-height:.85;color:var(--c)}
+.ph .ico{font-size:clamp(56px,6vw,90px);line-height:1}
 
-.banner{background:var(--tint);border-radius:var(--r-lg);padding:38px 40px;position:relative;overflow:hidden;margin-bottom:18px}
-.banner .big{position:absolute;inset-inline-end:28px;top:50%;transform:translateY(-50%);font-family:Rubik;font-weight:800;font-size:clamp(120px,15vw,200px);line-height:1;color:var(--c);opacity:.9}
-.banner .ico{position:absolute;inset-inline-end:36px;top:50%;transform:translateY(-50%);font-size:clamp(70px,9vw,110px)}
-.banner .txt{max-width:calc(100% - 200px)}
-.banner .kick{font-family:Rubik;font-weight:600;color:var(--c-deep);font-size:16px}
-.banner h1{font-size:var(--fs-title);font-weight:800;margin:6px 0 10px}
-.banner p{margin:0;font-size:clamp(17px,1.35vw,20px);color:#3A4160;max-width:52ch}
-
-.tabs{display:flex;gap:6px;background:#fff;border-radius:999px;padding:6px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:1 0 auto;text-align:center;padding:11px 20px;border-radius:999px;text-decoration:none;font-family:Rubik;font-weight:600;font-size:16px;white-space:nowrap;color:var(--muted)}
-.tabs a.active{background:var(--c);color:var(--on)}
-.tabs.sub a.active{background:var(--ink);color:#fff}
-
-.list{background:#fff;border-radius:var(--r-md);padding:4px 28px;border:1px solid var(--line)}
-.item{display:grid;grid-template-columns:40px 1fr;gap:18px;padding:22px 0;border-bottom:1px dashed var(--line)}
-.item:last-child{border-bottom:0}
-.item .num{width:40px;height:40px;border-radius:13px;background:var(--tint);color:var(--c-deep);display:grid;place-items:center;font-family:Rubik;font-weight:700;font-size:18px}
-.item h4{margin:6px 0 6px;font-size:var(--fs-h4);font-weight:700}
-.item p{margin:0;color:#3A4160;max-width:68ch}
-.quote{margin-top:14px;background:var(--tint-2);border-radius:4px 18px 18px 18px;padding:14px 20px;position:relative;box-shadow:inset -4px 0 0 var(--c)}
-.quote small{display:block;font-family:Rubik;font-size:14px;font-weight:600;color:var(--c-deep);margin-bottom:2px}
-.quote div{font-size:clamp(17px,1.3vw,19.5px);font-weight:600;color:var(--ink);line-height:1.55}
-
-.callout{border-radius:var(--r-md);padding:22px 26px;margin-top:18px;background:#FFF6DB;border:2px solid #F7D774}
-.callout h4{margin:0 0 6px;font-size:var(--fs-h4)}
-.callout p{margin:0;color:#3A4160}
+/* ---------- content blocks ---------- */
+.block{margin-top:30px}
+.block-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.block-h h2{font-size:var(--t-h3);display:flex;align-items:center;gap:10px}
+.block-h h2:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--tint);flex-shrink:0}
+.toggle-all{border:0;background:none;color:var(--deep);font-family:Rubik;font-weight:600;font-size:14.5px;cursor:pointer;padding:6px 8px;border-radius:8px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cards.one{grid-template-columns:1fr}
+.acc{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden}
+.acc summary{list-style:none;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:16px 18px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc .num{width:34px;height:34px;border-radius:11px;background:var(--tint);color:var(--deep);display:grid;place-items:center;font-family:Rubik;font-weight:700;font-size:16px}
+.acc h4{font-size:var(--t-h4);font-weight:700;padding-top:4px}
+.acc .chev{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--muted);transition:transform .2s;margin-top:3px;font-size:13px}
+.acc[open] .chev{transform:rotate(180deg)}
+.acc .body{padding:0 18px 18px 18px;padding-inline-start:64px;color:var(--soft)}
+.static .acc summary{cursor:default}
+.static .acc .chev{display:none}
+.static .acc summary{grid-template-columns:34px 1fr}
+.quote{margin-top:12px;background:var(--tint-2);border-radius:4px 16px 16px 16px;padding:12px 16px;box-shadow:inset -4px 0 0 var(--c);position:relative}
+.quote small{display:flex;justify-content:space-between;align-items:center;font-family:Rubik;font-size:13.5px;font-weight:600;color:var(--deep);margin-bottom:2px}
+.quote div{font-size:clamp(16.5px,.35vw + 15.3px,18.5px);font-weight:600;color:var(--ink);line-height:1.55}
+.copy{border:0;background:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;font-family:Rubik;font-weight:600;color:var(--deep);cursor:pointer}
+.callout{border-radius:var(--r-lg);padding:20px 22px;margin-top:16px;background:#FFF6DB;border:2px solid #F7D774}
+.callout h4{font-size:var(--t-h4);margin-bottom:4px}
+.callout p{color:var(--soft)}
 .callout.red{background:#FFF0EE;border-color:#F5B5AC}
 .callout.red h4{color:var(--red)}
-
-.redlines{background:linear-gradient(135deg,#E5484D,#C2282E);border-radius:var(--r-lg);padding:30px;color:#fff}
-.redlines .lead{font-family:Rubik;font-weight:700;margin:0 0 18px;font-size:clamp(18px,1.5vw,21px)}
-.redlines .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.redlines .c{background:rgba(255,255,255,.14);border-radius:var(--r-sm);padding:18px;backdrop-filter:blur(4px)}
-.redlines .c h4{margin:0 0 6px;font-size:18px}.redlines .c p{margin:0;font-size:16px;color:#FFE9E7;line-height:1.55}
-
-.tool{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:22px 26px;margin-top:16px}
-.tool .ic{width:58px;height:58px;border-radius:18px;background:color-mix(in srgb,var(--k) 85%,#fff);display:grid;place-items:center;font-size:28px}
-.tool small{color:#B9BEE0;font-weight:600;font-size:14px}
-.tool h4{margin:2px 0;font-size:var(--fs-h4)}
-.tool p{margin:0;color:#D5D8EF;font-size:16px}
+.redlines{background:linear-gradient(135deg,#E5484D,#C2282E);border-radius:var(--r-xl);padding:24px;color:#fff}
+.redlines .lead2{font-family:Rubik;font-weight:700;margin-bottom:14px;font-size:var(--t-h4)}
+.rl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rl-cards div{background:rgba(255,255,255,.14);border-radius:var(--r-md);padding:16px}
+.rl-cards h4{font-size:17px;margin-bottom:4px}.rl-cards p{font-size:15.5px;color:#FFE9E7;line-height:1.5}
+.tool{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:20px 24px;margin-top:12px}
+.tool .ic{width:54px;height:54px;border-radius:17px;background:color-mix(in srgb,var(--k) 85%,#fff);display:grid;place-items:center;font-size:26px}
+.tool small{color:#B9BEE0;font-weight:600;font-size:13.5px}
+.tool h4{font-size:var(--t-h4);margin:2px 0}
+.tool p{color:#D5D8EF;font-size:15.5px}
 .tool .btn{background:#fff;color:var(--ink)}
 
-/* matrix tables */
-.mx{display:flex;flex-direction:column;gap:12px}
-.lv{--k:#888;background:#fff;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)}
-.lv-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;background:color-mix(in srgb,var(--k) 16%,#fff)}
-.lv-h b{font-family:Rubik;font-size:var(--fs-h4);color:color-mix(in srgb,var(--k) 65%,#000)}
-.lv-h span{font-size:15px;font-weight:600;background:#fff;border-radius:999px;padding:2px 12px;color:var(--muted)}
-.lv-b{display:grid;grid-template-columns:1fr 1fr}
-.lv-b>div{padding:16px 22px}
-.lv-b>div+div{border-inline-start:1px solid var(--line);background:#FAFBFD}
-.lv-b small{display:block;font-family:Rubik;font-weight:600;font-size:13.5px;color:var(--muted);margin-bottom:2px}
-.lv-b .neg small{color:var(--red)} .lv-b .pos small{color:#1E8A4C}
-.lv.sev{border:2px solid var(--k)}
-.scale{display:flex;gap:8px;margin-top:10px}
-.scale span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:Rubik;font-weight:700;color:#fff}
-.pill{display:inline-block;background:#FFE4E1;color:var(--red);font-family:Rubik;font-weight:700;border-radius:999px;padding:4px 14px;font-size:15px}
+/* ---------- selector panels (matrix / factors / questionnaires) ---------- */
+.picker{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin-bottom:12px}
+.pick{border:0;cursor:pointer;background:#fff;border-radius:var(--r-md);padding:12px 12px 14px;text-align:right;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s}
+.pick:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--k)}
+.pick b{display:block;font-family:Rubik;font-size:16px;line-height:1.3;color:color-mix(in srgb,var(--k) 65%,#000)}
+.pick span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.pick.on{background:color-mix(in srgb,var(--k) 14%,#fff);box-shadow:0 0 0 2px var(--k)}
+.ladder{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:4px 2px 14px;gap:3px}
+.ladder i{flex:1;background:var(--k);opacity:.25;transition:opacity .2s}
+.ladder i.on{opacity:1}
+.panel{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel-h{padding:16px 22px;background:color-mix(in srgb,var(--k) 15%,#fff);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.panel-h b{font-family:Rubik;font-size:var(--t-h3);color:color-mix(in srgb,var(--k) 65%,#000)}
+.panel-h span{font-weight:600;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:18px 22px}
+.cols>div+div{border-inline-start:1px solid var(--line)}
+.cols small{display:flex;align-items:center;gap:8px;font-family:Rubik;font-weight:600;font-size:14px;color:var(--muted);margin-bottom:6px}
+.cols .neg small{color:var(--red)} .cols .pos small{color:var(--green)}
+.cols .neg{background:#FFF7F6}.cols .pos{background:#F4FBF6}
+.balance{display:flex;align-items:center;gap:10px;padding:12px 22px 0;font-family:Rubik;font-weight:600;font-size:14px}
+.balance .bar{flex:1;height:8px;border-radius:99px;background:linear-gradient(to left,#E5484D 50%,#22A55B 50%)}
+.panel-nav{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line)}
 
-/* chain */
-.chain{position:relative;display:flex;flex-direction:column;gap:12px}
-.chain:before{content:"";position:absolute;inset-inline-start:33px;top:20px;bottom:20px;width:4px;background:var(--tint);border-radius:4px}
-.link{position:relative;background:#fff;border:2px solid transparent;border-radius:var(--r-md);padding:16px 20px;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:16px;width:100%;text-align:right;font:inherit;color:inherit;box-shadow:0 0 0 1px var(--line)}
-.link .ln{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:Rubik;font-weight:700;font-size:14px;margin-top:2px}
-.link h4{margin:0;font-size:var(--fs-h4);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.link .tag{font-family:Assistant;font-weight:600;color:var(--muted);font-size:15px}
-.link.open{border-color:var(--c);box-shadow:0 12px 30px color-mix(in srgb,var(--c) 18%,transparent)}
-.link .body{margin-top:8px}
-.link.blocked{opacity:.4}
-.link.blocked .ln{background:var(--muted)}
-.window{position:relative;border:2px dashed var(--c);border-radius:var(--r-md);padding:12px 18px;text-align:center;font-family:Rubik;font-weight:600;color:var(--c-deep);background:var(--tint-2)}
-.window.stop{background:var(--c);color:#fff;border-style:solid;text-align:right}
-.window.stop p{margin:4px 0 0;font-family:Assistant;font-weight:400}
-.nav-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-.nav-row .btn{padding:10px 18px;font-size:16px}
+/* ---------- Columbia simulator ---------- */
+.sim{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:26px;max-width:760px}
+.sim-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.sim-top small{color:var(--muted);font-weight:600}
+.sim-prog{display:flex;gap:6px;margin-bottom:18px}
+.sim-prog i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.sim-prog i.y{background:#E5484D}.sim-prog i.n{background:#22A55B}.sim-prog i.s{background:repeating-linear-gradient(45deg,var(--line) 0 4px,#fff 4px 8px)}.sim-prog i.cur{background:var(--c)}
+.sim .qn{font-family:Rubik;font-weight:700;color:var(--deep);font-size:15px}
+.sim h3{font-size:var(--t-h3);margin:4px 0 6px}
+.sim .qd{color:var(--soft);margin-bottom:12px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.yn button{border:0;border-radius:var(--r-md);padding:16px;font-family:Rubik;font-weight:700;font-size:18px;cursor:pointer;transition:transform .12s}
+.yn button:active{transform:scale(.97)}
+.yn .y{background:#FFE9E7;color:#B42318}.yn .n{background:#E7F6EC;color:#16733C}
+.res{border-radius:var(--r-lg);padding:20px;margin:6px 0 16px;color:#fff}
+.res h3{color:#fff;margin:0 0 6px}
+.res p{color:rgba(255,255,255,.92)}
+.ans{display:grid;gap:6px;margin:12px 0}
+.ans div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:15.5px}
+.ans b{font-family:Rubik}
+.tag{font-family:Rubik;font-weight:700;font-size:13px;border-radius:99px;padding:2px 10px}
+.tag.y{background:#FFE4E1;color:#B42318}.tag.n{background:#DFF3E6;color:#16733C}.tag.s{background:#ECEEF5;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
 
-/* safety */
-.prog{display:flex;gap:8px;margin-bottom:18px}
-.prog button{flex:1;height:12px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0}
-.prog button.on{background:var(--c)}
-.step{background:#fff;border-radius:var(--r-lg);padding:34px;border:1px solid var(--line)}
-.step-h{display:flex;align-items:center;gap:18px;margin-bottom:22px}
-.step-h .big{font-family:Rubik;font-weight:800;font-size:clamp(52px,6vw,72px);line-height:1;color:var(--c)}
-.step-h h3{margin:0;font-size:clamp(22px,2vw,28px)}
-.step-h small{color:var(--muted);font-weight:600}
-.blks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.blk{border-radius:var(--r-sm);padding:18px 20px}
-.blk small{display:block;font-family:Rubik;font-weight:600;font-size:14px;margin-bottom:4px;color:var(--muted)}
-.blk.a{background:#F1F3FA}
-.blk.c{background:#FFF4E0}
-.blk.b{grid-column:1/-1;background:var(--tint);font-size:clamp(18px,1.4vw,21px);font-weight:700;color:var(--ink);line-height:1.5}
-.blk.b small{color:var(--c-deep)}
+/* ---------- intensity calculator ---------- */
+.calc{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+.dims{display:grid;gap:10px}
+.dim{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px 16px}
+.dim h4{font-size:17px}
+.dim p{font-size:14.5px;color:var(--muted);line-height:1.45;margin:2px 0 10px}
+.dots5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dots5 button{border:0;height:40px;border-radius:11px;background:var(--bg);font-family:Rubik;font-weight:700;cursor:pointer;color:var(--muted)}
+.dots5 button.on{color:#fff;background:var(--k)}
+.gauge{position:sticky;top:20px;background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:24px;text-align:center}
+.gauge .sum{font-family:Rubik;font-weight:800;font-size:64px;line-height:1}
+.gauge .of{color:#B9BEE0;font-weight:600}
+.meter{position:relative;height:14px;border-radius:99px;background:linear-gradient(to left,#22A55B,#E0B000 50%,#F08A24 70%,#E5484D);margin:20px 0 8px}
+.meter .thr{position:absolute;top:-6px;bottom:-6px;width:3px;background:#fff;border-radius:2px;inset-inline-start:calc((20 - 5) / 20 * 100%)}
+.meter .pin{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--ink);transform:translateY(-50%);transition:inset-inline-start .25s}
+.gauge .lbls{display:flex;justify-content:space-between;font-size:13px;color:#B9BEE0}
+.gauge .verdict{margin-top:14px;border-radius:14px;padding:12px;font-family:Rubik;font-weight:600}
 
-.foot-nav{position:fixed;bottom:0;inset-inline-end:0;inset-inline-start:300px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:14px 44px;display:flex;justify-content:space-between;gap:12px;z-index:10}
-.foot-nav[hidden]{display:none!important}
-.fs{display:none}
+/* ---------- chain ---------- */
+.chainbar{display:flex;align-items:flex-start;gap:0;background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:22px 14px 14px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.chainbar::-webkit-scrollbar{display:none}
+.cn{flex:1;min-width:70px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 2px}
+.cn .o{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Rubik;font-weight:800;font-size:17px;background:var(--tint);color:var(--deep);transition:transform .2s}
+.cn.on .o{background:var(--c);color:#fff;transform:scale(1.12);box-shadow:0 0 0 6px var(--tint)}
+.cn b{font-family:Rubik;font-size:14.5px;text-align:center;line-height:1.25}
+.cn.off{opacity:.35}
+.cn.off .o{background:var(--line);color:var(--muted)}
+.cl{flex:.6;height:3px;background:var(--tint);margin-top:22px;min-width:10px;border-radius:3px}
+.cl.win{flex:.9;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 11px);height:4px;position:relative}
+.cl.win.stop{background:var(--c);height:6px;margin-top:20px}
+.cpanel{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:24px}
+.cpanel .k{font-family:Rubik;font-weight:600;color:var(--deep);font-size:15px}
+.cpanel h3{font-size:var(--t-h3);margin:2px 0 8px}
+.stopnote{background:var(--c);color:#fff;border-radius:var(--r-md);padding:14px 18px;margin-bottom:12px}
+.stopnote b{font-family:Rubik}
+
+/* ---------- safety ---------- */
+.spills{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
+.spills button{border:0;cursor:pointer;border-radius:12px;padding:10px 4px;background:#fff;box-shadow:var(--shadow);font-family:Rubik;font-weight:700;color:var(--muted)}
+.spills button.done{background:var(--tint);color:var(--deep)}
+.spills button.on{background:var(--c);color:#fff}
+.sstep{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:26px;touch-action:pan-y}
+.sstep-h{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.sstep-h .big{font-family:Rubik;font-weight:800;font-size:clamp(48px,4vw,64px);line-height:1;color:var(--c)}
+.sstep-h h3{font-size:var(--t-h3)}
+.sstep-h small{color:var(--muted);font-weight:600}
+.blks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.blk{border-radius:var(--r-md);padding:16px 18px}
+.blk small{display:block;font-family:Rubik;font-weight:600;font-size:13.5px;margin-bottom:4px;color:var(--muted)}
+.blk.a{background:#F1F3FA}.blk.c{background:#FFF4E0}
+.blk.b{grid-column:1/-1;background:var(--tint);font-size:clamp(17px,.5vw + 15.5px,20px);font-weight:700;line-height:1.5}
+.blk.b small{color:var(--deep)}
+.ladder-v{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:14px}
+.ladder-v span{flex:1;height:6px;border-radius:99px;background:linear-gradient(to left,#22A55B,#2E7CF6,#E5484D)}
+
+/* ---------- search dialog & sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,24,50,.45);z-index:50;display:none}
+.scrim.on{display:block}
+.dlg{position:fixed;z-index:60;inset-inline:0;margin:auto;top:9vh;width:min(640px,94vw);background:#fff;border-radius:var(--r-xl);box-shadow:0 30px 80px rgba(0,0,0,.3);display:none;flex-direction:column;max-height:76vh;overflow:hidden}
+.dlg.on{display:flex}
+.dlg input{border:0;outline:0;font:inherit;font-size:18px;padding:18px 22px;border-bottom:1px solid var(--line);direction:rtl}
+.results{overflow:auto;padding:8px}
+.results a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none}
+.results a:hover,.results a.sel{background:var(--bg)}
+.results b{display:block;font-family:Rubik;font-size:16px}
+.results small{color:var(--muted);font-size:13.5px}
+.results mark{background:#FFE89A;border-radius:3px;color:inherit}
+.empty{padding:20px;color:var(--muted);text-align:center}
+.sheet{position:fixed;z-index:60;inset-inline:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s;max-height:82vh;overflow:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.sheet .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* ---------- mobile bars ---------- */
+.topbar,.botbar{display:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.map .trail-c{stroke-dashoffset:0}}
-
-@media (max-width:1100px){.stations{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1180px){.rules{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1100px){.stations{grid-template-columns:repeat(2,1fr)}.calc{grid-template-columns:1fr}.gauge{position:static}}
 
 @media (max-width:900px){
-  .topbar{display:flex;position:sticky;top:0;z-index:15;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  aside{display:none}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:#fff;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
   .topbar .brand{padding:0;color:#fff}
-  .topbar .brand-mark{width:38px;height:38px;border-radius:12px}
-  .topbar .brand-mark:after{background:var(--ink);width:14px;height:14px}
-  .topbar .brand b{font-size:17px}.topbar .brand small{color:#B9BEE0;font-size:13px}
-  .tb-menu{width:46px;height:46px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
-  aside{position:fixed;inset-inline-start:0;top:0;width:min(86vw,320px);transform:translateX(105%);transition:transform .25s;z-index:40;padding-top:max(22px,env(safe-area-inset-top))}
-  aside.open{transform:none;box-shadow:0 0 50px rgba(0,0,0,.3)}
-  .backdrop{position:fixed;inset:0;background:rgba(20,24,50,.5);z-index:35}
-  body.menu-open .backdrop{display:block}
-  body.menu-open{overflow:hidden}
-  main{padding:16px 14px calc(100px + env(safe-area-inset-bottom))}
-  h2.sec{margin:34px 4px 14px}
-  /* hero becomes a vertical journey */
-  .hero{border-radius:28px;padding:28px 22px 24px}
-  .hero h1{max-width:none;margin:6px 0 10px}
+  .topbar .mark{width:34px;height:34px;border-radius:11px}.topbar .mark:after{background:var(--ink);width:12px;height:12px}
+  .topbar .brand b{font-size:16px}.topbar .brand small{color:#B9BEE0;font-size:12.5px}
+  .ibtn{width:42px;height:42px;border-radius:13px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .botbar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;position:fixed;bottom:0;inset-inline:0;z-index:30;background:color-mix(in srgb,#fff 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .botbar .btn{padding:12px 10px;font-size:15.5px;width:100%}
+  .botbar .mid{width:auto;padding:12px 18px;background:var(--ink);color:#fff}
+  main{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
+  /* home */
+  .hero{border-radius:24px;padding:24px 20px 22px}
+  .hero h1{margin:6px 0 8px}
   .map{display:none}
-  .journey{display:flex!important}
-  .hero-cta .btn{width:100%}
-  .stations{grid-template-columns:1fr;gap:10px}
-  .st{display:grid;grid-template-columns:52px 1fr;gap:0 14px;padding:18px 18px 18px 16px}
-  .st:before{inset:0 0 0 auto;width:6px;height:auto}
-  .st .num{grid-row:1/3;font-size:40px;text-align:center}
-  .st h3{margin:2px 0 2px}
-  .st p{font-size:15.5px}
-  .rules{grid-template-columns:1fr;gap:10px}
-  .rule{padding:18px;gap:2px 14px}.rule .ic{width:48px;height:48px;font-size:24px;border-radius:14px}
-  .steps{margin-bottom:16px}.steps a{width:36px;height:36px;font-size:15px}.steps i{margin:0 3px}
-  .banner{padding:26px 22px 24px;border-radius:24px}
-  .banner .big{font-size:84px;inset-inline-end:18px;top:14px;transform:none;opacity:.16}
-  .banner .ico{font-size:60px;inset-inline-end:18px;top:18px;transform:none;opacity:.5}
-  .banner .txt{max-width:none}
-  .tabs{border-radius:16px}.tabs a{padding:10px 16px;font-size:15px;border-radius:12px}
-  .list{padding:2px 16px;border-radius:18px}
-  .item{grid-template-columns:34px 1fr;gap:12px;padding:18px 0}
-  .item .num{width:34px;height:34px;border-radius:11px;font-size:16px}
-  .item h4{margin:3px 0 4px}
-  .quote{padding:12px 14px}
-  .callout{padding:18px}
-  .redlines{padding:20px;border-radius:24px}.redlines .cards{grid-template-columns:1fr}
-  .tool{grid-template-columns:auto 1fr;padding:20px}
-  .tool .btn{grid-column:1/-1}
-  .lv-h{padding:12px 16px}
-  .lv-b{grid-template-columns:1fr}
-  .lv-b>div{padding:14px 16px}
-  .lv-b>div+div{border-inline-start:0;border-top:1px solid var(--line)}
-  .chain:before{inset-inline-start:29px}
-  .link{padding:14px 14px;gap:12px}
-  .step{padding:22px 18px}
+  .hero .btn{width:100%;margin-top:16px}
+  .sec-h{margin:26px 4px 10px}
+  .stations{grid-template-columns:1fr 1fr;gap:8px}
+  .st{padding:14px 14px 14px;border-radius:18px}
+  .st:before{height:5px}
+  .st .num{font-size:30px}
+  .st h3{font-size:16.5px;margin:6px 0 0}
+  .st p{display:none}
+  .rules{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -12px;padding:2px 12px 8px;scrollbar-width:none}
+  .rules::-webkit-scrollbar{display:none}
+  .rule{flex:0 0 78%;scroll-snap-align:center;padding:18px}
+  /* station */
+  .steps{margin-bottom:12px}.steps a{width:34px;height:34px;font-size:14.5px}.steps i{margin:0 3px}
+  .ph{padding:18px 18px 18px;border-radius:22px;grid-template-columns:1fr auto;gap:12px;margin-bottom:12px}
+  .ph .big{font-size:52px}
+  .ph .ico{font-size:44px}
+  .ph p{font-size:15.5px}
+  .seg{border-radius:14px;margin-bottom:14px}.seg a,.seg button{padding:9px 14px;font-size:14.5px;border-radius:10px}
+  .block{margin-top:22px}
+  .cards{grid-template-columns:1fr;gap:8px}
+  .acc summary{padding:14px 14px;gap:10px;grid-template-columns:30px 1fr auto}
+  .acc .num{width:30px;height:30px;font-size:14.5px;border-radius:10px}
+  .acc h4{padding-top:3px}
+  .acc .body{padding:0 14px 16px;padding-inline-start:54px}
+  .redlines{padding:18px;border-radius:22px}
+  .rl-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+  .rl-cards::-webkit-scrollbar{display:none}
+  .rl-cards div{flex:0 0 80%;scroll-snap-align:center}
+  .tool{grid-template-columns:auto 1fr;padding:18px}.tool .btn{grid-column:1/-1}
+  .picker{grid-template-columns:repeat(var(--n),minmax(120px,1fr));overflow-x:auto;scrollbar-width:none;margin:0 -12px 10px;padding:2px 12px 6px}
+  .picker::-webkit-scrollbar{display:none}
+  .cols{grid-template-columns:1fr}
+  .cols>div{padding:14px 16px}
+  .cols>div+div{border-inline-start:0;border-top:1px solid var(--line)}
+  .panel-h{padding:14px 16px}
+  .sim{padding:20px 16px;border-radius:22px}
+  .cpanel,.sstep{padding:20px 16px;border-radius:22px}
+  .chainbar{padding:16px 6px 12px;border-radius:22px}
+  .cn{min-width:46px}.cn .o{width:38px;height:38px;font-size:15px}.cn b{font-size:12.5px}
+  .cl{margin-top:18px;min-width:6px}.cl.win.stop{margin-top:16px}
   .blks{grid-template-columns:1fr}
-  .foot-nav{inset-inline-start:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  .fl{display:none}.fs{display:inline}
-  .foot-nav .btn{flex:1;padding:14px 10px;font-size:16.5px}
+  .spills button{padding:9px 2px}
+  .dlg{top:0;width:100%;border-radius:0 0 22px 22px;max-height:88vh}
 }
-/* vertical journey (mobile hero) */
-.journey{display:none;flex-direction:column;gap:0;margin:20px 0 22px;position:relative}
-.journey:before{content:"";position:absolute;inset-inline-start:19px;top:20px;bottom:20px;width:4px;border-radius:4px;background:linear-gradient(#EF5B3F,#F2A007,#0FA3A3,#7A5AF8,#2E7CF6,#22A55B)}
-.journey a{display:flex;align-items:center;gap:14px;padding:7px 0;text-decoration:none;font-family:Rubik;font-weight:600;font-size:17px;position:relative}
-.journey a span{width:42px;height:42px;border-radius:50%;background:var(--k);color:var(--kon);display:grid;place-items:center;font-weight:800;border:4px solid var(--ink);flex-shrink:0}
+@media (min-width:901px){.sheet,.botbar{display:none}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#/"><span class="brand-mark"></span><span><b>הערכת סיכון</b><small>שפ״ח שדרות</small></span></a>
-  <button class="tb-menu" aria-label="פתיחת תפריט" onclick="toggleMenu(true)">☰</button>
+  <a class="brand" href="#/"><span class="mark"></span><span><b>הערכת סיכון</b><small>שפ״ח שדרות</small></span></a>
+  <button class="ibtn" aria-label="חיפוש" onclick="openSearch()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 </header>
-<div class="backdrop" onclick="toggleMenu(false)"></div>
 <div class="layout">
   <aside id="side"></aside>
   <main id="app"></main>
 </div>
-<div class="foot-nav" id="footnav" hidden></div>
+<nav class="botbar" id="botbar"></nav>
+<div class="scrim" id="scrim" onclick="closeAll()"></div>
+<div class="dlg" id="dlg" role="dialog" aria-label="חיפוש בתוכן">
+  <input id="q" type="search" placeholder="חיפוש בכל המדריך: קולומביה, הורים, מיון…" autocomplete="off">
+  <div class="results" id="results"></div>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-label="ניווט"></div>
 <script>
 const STATIONS = [
 {n:1, short:"זיהוי והפניה", card:"ביה״ס מזהה מצוקה ומעביר טופס הפנייה כתוב לייעוץ ולשפ״ח, לצד בדיקת קווים אדומים למיון.",
@@ -464,184 +551,285 @@ const QUESTIONNAIRES = [
  ["SBQ-ASC — התאמה לאוטיזם","דגשים לתקשורת מילולית וקונקרטית","התאמת שאלות הערכת הסיכון לאוכלוסייה האוטיסטית בשל שונות בהבנת ניסוחים מופשטים או מטאפוריים.","יש להשתמש בשפה בהירה, ישירה וקונקרטית ולוודא הבנה מילולית מדויקת של כל שאלה."]];
 
 
-/* ---------- design tokens per section ---------- */
-const COLORS = ["#EF5B3F","#F2A007","#0FA3A3","#7A5AF8","#2E7CF6","#22A55B"];
-const ON = ["#fff","#1B2140","#fff","#fff","#fff","#fff"];
-const TOOLMETA = {columbia:{c:"#D6458B",ic:"📏"}, chain:{c:"#0FA3A3",ic:"🔗"}, safety:{c:"#22A55B",ic:"🛟"}, questionnaires:{c:"#2E7CF6",ic:"📋"}};
-const RULE_IC = ["🔎","🪜","🤝","🌱"], RULE_C = ["#EF5B3F","#7A5AF8","#0FA3A3","#22A55B"];
-const LEVEL_C = ["#22A55B","#C9A400","#F08A24","#E5484D"];
-const LETTERS = ["א","ב","ג","ד","ה","ו"];
-const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function setTheme(c,on){ const r=document.documentElement.style; r.setProperty("--c",c); r.setProperty("--on",on||"#fff"); }
+const COLORS=["#EF5B3F","#F2A007","#0FA3A3","#7A5AF8","#2E7CF6","#22A55B"], ON=["#fff","#1B2140","#fff","#fff","#fff","#fff"];
+const TOOLMETA={columbia:{c:"#D6458B",ic:"📏"},chain:{c:"#0FA3A3",ic:"🔗"},safety:{c:"#22A55B",ic:"🛟"},questionnaires:{c:"#2E7CF6",ic:"📋"}};
+const RULE_IC=["🔎","🪜","🤝","🌱"], RULE_C=["#EF5B3F","#7A5AF8","#0FA3A3","#22A55B"];
+const LEVEL_C=["#22A55B","#C9A400","#F08A24","#E5484D"];
+const DOM_C=["#7A5AF8","#2E7CF6","#D6458B","#F08A24"];
+const Q_C=["#2E7CF6","#0FA3A3","#7A5AF8","#D6458B","#F2A007"];
+const LET=["א","ב","ג","ד","ה","ו"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isDesk=()=>matchMedia("(min-width:901px)").matches;
+function theme(c,on){const r=document.documentElement.style;r.setProperty("--c",c);r.setProperty("--on",on||"#fff");}
 
-function renderSection(s){
-  if(s.type==="list"){
-    const start = s.start || 1;
-    return (s.title?`<h2 class="sec">${esc(s.title)}</h2>`:"") + `<div class="list">` + s.items.map((it,i)=>`
-      <div class="item"><div class="num">${s.letters?LETTERS[i]:start+i}</div><div>
-        <h4>${esc(it[0])}</h4><p>${esc(it[1])}</p>
-        ${it[2]?`<div class="quote"><small>${esc(it[3]||"ניסוח מומלץ בשיחה")}</small><div>${esc(it[2])}</div></div>`:""}
-      </div></div>`).join("") + `</div>`;
-  }
+/* ---------- generic renderers ---------- */
+let uid=0;
+function listBlock(s, idBase){
+  const start=s.start||1;
+  const items=s.items.map((it,i)=>{
+    const id=`${idBase}-${i}`;
+    return `<details class="acc" id="${id}" ${i===0?"open":""}><summary><span class="num">${s.letters?LET[i]:start+i}</span><h4>${esc(it[0])}</h4><span class="chev" aria-hidden="true">▼</span></summary>
+      <div class="body"><p>${esc(it[1])}</p>${it[2]?`<div class="quote"><small>${esc(it[3]||"ניסוח מומלץ בשיחה")}<button class="copy" onclick="copyQ(this)">העתקה</button></small><div>${esc(it[2])}</div></div>`:""}</div></details>`;}).join("");
+  const many=s.items.length>2;
+  return `<section class="block"><div class="block-h">${s.title?`<h2>${esc(s.title)}</h2>`:"<span></span>"}${many?`<button class="toggle-all" onclick="toggleAll(this)">פתיחת הכל</button>`:""}</div>
+    <div class="cards accs ${s.items.length===1?"one":""}">${items}</div></section>`;
+}
+function section(s, idBase){
+  if(s.type==="list") return listBlock(s,idBase);
   if(s.type==="callout") return `<div class="callout ${s.red?"red":""}"><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>`;
-  if(s.type==="tool"){ const key=s.href.split("/").pop(); const m=TOOLMETA[key]||{c:"#fff",ic:"🧰"};
-    return `<div class="tool" style="--k:${m.c}"><div class="ic">${m.ic}</div><div><small>כלי עבודה משלים</small><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div><a class="btn" href="${s.href}">${esc(s.cta)}</a></div>`; }
-  if(s.type==="next") return `<div style="margin-top:22px"><a class="btn" href="${s.href}">${esc(s.label)}</a></div>`;
-  if(s.type==="redlines") return `<h2 class="sec">הקווים האדומים — מתי חובה להפנות למיון פסיכיאטרי</h2>
-    <div class="redlines"><p class="lead">חצייה של אחד מהקווים מחייבת הפניה מיידית למיון פסיכיאטרי</p><div class="cards">
-      <div class="c"><h4>חומרת רמת הסיכון</h4><p>כאשר המטריצה האבחנתית מאבחנת סיכון ברמה חמורה או קיצונית.</p></div>
-      <div class="c"><h4>חלון זמן אקוטי של 48 שעות</h4><p>כאשר התרחש ניסיון אובדני ממשי ב־48 השעות האחרונות — מחייב הנחיית פסיכיאטר.</p></div>
-      <div class="c"><h4>זמינות ואובדן שליטה</h4><p>כאשר ישנה תוכנית קונקרטית, נגישות לאמצעים קטלניים וקושי קיצוני בשליטה עצמית של הנער/ה.</p></div>
-    </div></div>`;
-  if(s.type==="matrix") return `<h2 class="sec">המטריצה האבחנתית — ארבע רמות סיכון</h2><div class="mx">` +
-    MATRIX.map((r,i)=>`<div class="lv ${i===3?"sev":""}" style="--k:${LEVEL_C[i]}"><div class="lv-h"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>
-      <div class="lv-b"><div><small>סימפטומים וממצאים</small>${esc(r[2])}</div><div><small>המלצות אופרטיביות</small>${esc(r[3])}</div></div></div>`).join("") + `</div>`;
-  if(s.type==="factors") return `<h2 class="sec">משוואת ההערכה — שקילת סיכון מול חוסן</h2><div class="mx">` +
-    FACTORS.map(r=>`<div class="lv" style="--k:#7A5AF8"><div class="lv-h"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>
-      <div class="lv-b"><div class="neg"><small>גורמי סיכון</small>${esc(r[2])}</div><div class="pos"><small>גורמי חוסן</small>${esc(r[3])}</div></div></div>`).join("") + `</div>`;
-  if(s.type==="intensity") return `<h2 class="sec">חמשת ממדי העוצמה <span class="pill">סף חומרה: 20+ / 25</span></h2>
-    <div class="callout" style="margin-top:0;margin-bottom:16px"><p>כל ממד מדורג בין <b>1</b> (עוצמה נמוכה ושליטה טובה) לבין <b>5</b> (עוצמה מציפה ללא שליטה).</p>
-    <div class="scale">${["#22A55B","#8DBB2E","#E0B000","#F08A24","#E5484D"].map((c,i)=>`<span style="background:${c}">${i+1}</span>`).join("")}</div></div>`;
+  if(s.type==="next") return `<div style="margin-top:18px"><a class="btn" href="${s.href}">${esc(s.label)}</a></div>`;
+  if(s.type==="tool"){const key=s.href.split("/").pop(),m=TOOLMETA[key];
+    return `<div class="tool" style="--k:${m.c}"><div class="ic">${m.ic}</div><div><small>כלי עבודה משלים</small><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div><a class="btn sm" href="${s.href}">${esc(s.cta)}</a></div>`;}
+  if(s.type==="redlines") return `<section class="block"><div class="block-h"><h2>הקווים האדומים: מתי חובה להפנות למיון</h2></div>
+    <div class="redlines"><p class="lead2">חצייה של אחד מהקווים מחייבת הפניה מיידית למיון פסיכיאטרי</p><div class="rl-cards">
+      <div><h4>חומרת רמת הסיכון</h4><p>כאשר המטריצה האבחנתית מאבחנת סיכון ברמה חמורה או קיצונית.</p></div>
+      <div><h4>חלון זמן אקוטי של 48 שעות</h4><p>כאשר התרחש ניסיון אובדני ממשי ב־48 השעות האחרונות — מחייב הנחיית פסיכיאטר.</p></div>
+      <div><h4>זמינות ואובדן שליטה</h4><p>כאשר ישנה תוכנית קונקרטית, נגישות לאמצעים קטלניים וקושי קיצוני בשליטה עצמית של הנער/ה.</p></div></div></div></section>`;
+  if(s.type==="matrix") return `<section class="block"><div class="block-h"><h2>המטריצה האבחנתית: ארבע רמות סיכון</h2></div><div id="matrix"></div></section>`;
+  if(s.type==="factors") return `<section class="block"><div class="block-h"><h2>שקילת סיכון מול חוסן</h2></div><div id="factors"></div></section>`;
   return "";
 }
 
-function sidebar(route){
-  const st = STATIONS.map((s,i)=>`<a class="rl ${route.kind==="s"&&route.n==s.n?"active":""}" style="--k:${COLORS[i]};--kon:${ON[i]}" href="#/s/${s.n}"><span class="dot">${s.n}</span>${esc(s.short)}</a>`).join("");
-  const tl = TOOLS.map(t=>`<a class="tl ${route.kind==="t"&&route.key==t.key?"active":""}" style="--k:${TOOLMETA[t.key].c}" href="#/t/${t.key}"><span class="ic">${TOOLMETA[t.key].ic}</span>${esc(t.label)}</a>`).join("");
-  document.getElementById("side").innerHTML = `<a class="brand" href="#/"><span class="brand-mark"></span><span><b>הערכת סיכון</b><small>מפת התהליך · שפ״ח שדרות</small></span></a>
-    <div class="side-group">שלבי העבודה</div><nav class="route">${st}</nav><div class="side-group">ארגז כלים קליני</div><nav>${tl}</nav>
+/* ---------- picker widgets ---------- */
+const PK={matrix:0,factors:0,q:0};
+function drawPicker(id){
+  const el=document.getElementById(id); if(!el) return;
+  if(id==="matrix"){
+    const i=PK.matrix,r=MATRIX[i];
+    el.innerHTML=`<div class="picker" style="--n:4" role="tablist">${MATRIX.map((m,j)=>`<button class="pick ${j===i?"on":""}" role="tab" aria-selected="${j===i}" style="--k:${LEVEL_C[j]}" onclick="PK.matrix=${j};drawPicker('matrix')"><b>${esc(m[0].replace("רמת סיכון ",""))}</b><span>${esc(m[1])}</span></button>`).join("")}</div>
+      <div class="ladder" aria-hidden="true">${MATRIX.map((_,j)=>`<i class="${j<=i?"on":""}" style="--k:${LEVEL_C[j]}"></i>`).join("")}</div>
+      <div class="panel" style="--k:${LEVEL_C[i]}"><div class="panel-h"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>
+      <div class="cols"><div><small>🩺 סימפטומים וממצאים</small>${esc(r[2])}</div><div><small>🧭 המלצות אופרטיביות</small>${esc(r[3])}</div></div>
+      ${navRow("matrix",i,4)}</div>`;
+  }
+  if(id==="factors"){
+    const i=PK.factors,r=FACTORS[i];
+    el.innerHTML=`<div class="picker" style="--n:4" role="tablist">${FACTORS.map((m,j)=>`<button class="pick ${j===i?"on":""}" role="tab" aria-selected="${j===i}" style="--k:${DOM_C[j]}" onclick="PK.factors=${j};drawPicker('factors')"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></button>`).join("")}</div>
+      <div class="panel" style="--k:${DOM_C[i]}"><div class="panel-h"><b>⚖️ ${esc(r[0])}</b><span>${esc(r[1])}</span></div>
+      <div class="cols"><div class="neg"><small>⚠️ גורמי סיכון</small>${esc(r[2])}</div><div class="pos"><small>🛡️ גורמי חוסן</small>${esc(r[3])}</div></div>
+      ${navRow("factors",i,4)}</div>`;
+  }
+  if(id==="q"){
+    const i=PK.q,r=QUESTIONNAIRES[i];
+    el.innerHTML=`<div class="picker" style="--n:5" role="tablist">${QUESTIONNAIRES.map((m,j)=>`<button class="pick ${j===i?"on":""}" role="tab" aria-selected="${j===i}" style="--k:${Q_C[j]}" onclick="PK.q=${j};drawPicker('q')"><b dir="ltr" style="text-align:right">${esc(m[0].split(" — ")[0])}</b><span>${esc(m[1])}</span></button>`).join("")}</div>
+      <div class="panel" style="--k:${Q_C[i]}"><div class="panel-h"><b dir="auto">${esc(r[0])}</b><span>${esc(r[1])}</span></div>
+      <div class="cols"><div><small>🎯 מטרה קלינית</small>${esc(r[2])}</div><div><small>📌 דגשים להעברה</small>${esc(r[3])}</div></div>
+      ${navRow("q",i,5)}</div>`;
+  }
+}
+function navRow(id,i,n){return `<div class="panel-nav"><button class="btn ghost sm" ${i===0?"disabled":""} onclick="PK.${id}--;drawPicker('${id}')">הקודם</button><button class="btn sm" ${i===n-1?"disabled":""} onclick="PK.${id}++;drawPicker('${id}')">הבא</button></div>`;}
+
+/* ---------- sidebar / sheet ---------- */
+function navLinks(r){
+  const st=STATIONS.map((s,i)=>`<a class="nl ${r.kind==="s"&&r.n==s.n?"active":""}" style="--k:${COLORS[i]};--kon:${ON[i]}" href="#/s/${s.n}"><span class="dot">${s.n}</span>${esc(s.short)}</a>`).join("");
+  const tl=TOOLS.map(t=>`<a class="nl ${r.kind==="t"&&r.key==t.key?"active":""}" style="--k:${TOOLMETA[t.key].c}" href="#/t/${t.key}"><span class="ic">${TOOLMETA[t.key].ic}</span>${esc(t.label)}</a>`).join("");
+  return {st,tl};
+}
+function sidebar(r){
+  const {st,tl}=navLinks(r);
+  document.getElementById("side").innerHTML=`<a class="brand" href="#/"><span class="mark"></span><span><b>הערכת סיכון</b><small>שפ״ח שדרות</small></span></a>
+    <button class="search-btn" onclick="openSearch()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> חיפוש במדריך <kbd>/</kbd></button>
+    <div class="grp">שלבי העבודה</div><nav class="route">${st}</nav><div class="grp">ארגז כלים קליני</div><nav>${tl}</nav>
     <div class="side-foot">כלי עבודה קליני פנימי להערכת סיכון והתערבות באובדנות</div>`;
+  const {st:st2,tl:tl2}=navLinks(r);
+  document.getElementById("sheet").innerHTML=`<div class="grab"></div><a class="nl" href="#/" style="--k:#1B2140"><span class="ic">🗺️</span>מפת התהליך</a>
+    <div class="grp">שלבי העבודה</div><nav class="route">${st2}</nav><div class="grp">ארגז כלים קליני</div><div class="grid2">${tl2}</div>`;
+}
+function botbar(r){
+  const b=document.getElementById("botbar");
+  if(r.kind==="s"){
+    b.innerHTML=(r.n>1?`<a class="btn ghost" href="#/s/${r.n-1}">שלב ${r.n-1}</a>`:`<a class="btn ghost" href="#/">מפה</a>`)+
+      `<button class="btn mid" onclick="openSheet()">☰ שלבים</button>`+
+      (r.n<6?`<a class="btn" href="#/s/${r.n+1}">שלב ${r.n+1}</a>`:`<a class="btn" href="#/t/columbia">כלים</a>`);
+  } else {
+    b.innerHTML=`<a class="btn ghost" href="#/">מפה</a><button class="btn mid" onclick="openSheet()">☰ שלבים וכלים</button><button class="btn ghost" onclick="openSearch()">חיפוש</button>`;
+  }
 }
 
+/* ---------- pages ---------- */
 function mapSVG(){
-  const X=[905,745,585,425,265,105], Y=[95,185,95,185,95,185];
-  let d=`M${X[0]},${Y[0]}`; for(let i=1;i<6;i++){ const mx=(X[i-1]+X[i])/2; d+=` C${mx},${Y[i-1]} ${mx},${Y[i]} ${X[i]},${Y[i]}`; }
-  const nodes = STATIONS.map((s,i)=>`<a class="node" href="#/s/${s.n}" style="color:${COLORS[i]}" aria-label="שלב ${s.n}: ${esc(s.short)}">
-     <circle class="halo" cx="${X[i]}" cy="${Y[i]}" r="34"/><circle class="core" cx="${X[i]}" cy="${Y[i]}" r="25"/>
-     <text class="n" x="${X[i]}" y="${Y[i]}" ${i===1?'style="fill:#1B2140"':""}>${s.n}</text>
-     <text class="lbl" x="${X[i]}" y="${Y[i]+(Y[i]<140?-46:62)}">${esc(s.short)}</text></a>`).join("");
-  return `<svg class="map" viewBox="0 0 1010 270" role="img" aria-label="מפת ששת שלבי ההתערבות">
-    <defs><linearGradient id="g" x1="1" x2="0" y1="0" y2="0">${COLORS.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join("")}</linearGradient></defs>
-    <path class="trail" d="${d}"/><path class="trail-c" d="${d}"/>${nodes}</svg>`;
+  const X=[905,745,585,425,265,105],Y=[95,185,95,185,95,185];
+  let d=`M${X[0]},${Y[0]}`;for(let i=1;i<6;i++){const mx=(X[i-1]+X[i])/2;d+=` C${mx},${Y[i-1]} ${mx},${Y[i]} ${X[i]},${Y[i]}`;}
+  const nodes=STATIONS.map((s,i)=>`<a class="node" href="#/s/${s.n}" style="color:${COLORS[i]}" aria-label="שלב ${s.n}: ${esc(s.short)}"><circle class="halo" cx="${X[i]}" cy="${Y[i]}" r="34"/><circle class="core" cx="${X[i]}" cy="${Y[i]}" r="25"/><text class="n" x="${X[i]}" y="${Y[i]}" ${i===1?'style="fill:#1B2140"':""}>${s.n}</text><text class="lbl" x="${X[i]}" y="${Y[i]+(Y[i]<140?-46:62)}">${esc(s.short)}</text></a>`).join("");
+  return `<svg class="map" viewBox="0 0 1010 270" role="img" aria-label="מפת ששת שלבי ההתערבות"><defs><linearGradient id="g" x1="1" x2="0">${COLORS.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join("")}</linearGradient></defs><path class="trail" d="${d}"/><path class="trail-c" d="${d}"/>${nodes}</svg>`;
 }
-
 function home(){
-  setTheme("#7A5AF8");
-  return `<div class="wrap"><section class="hero">
-    <p class="org">שירות פסיכולוגי חינוכי שדרות</p>
-    <h1>הערכת סיכון והתערבות באובדנות</h1>
-    <p class="lead">מדריך עבודה קליני למתמחות ומתמחים — מרגע קליטת הפנייה מבית הספר ועד לסגירת המעגל.</p>
-    ${mapSVG()}
-    <nav class="journey">${STATIONS.map((s,i)=>`<a href="#/s/${s.n}" style="--k:${COLORS[i]};--kon:${ON[i]}"><span>${s.n}</span>${esc(s.short)}</a>`).join("")}</nav>
-    <div class="hero-cta"><a class="btn" href="#/s/1">התחילו בשלב 1</a></div></section>
-    <h2 class="sec">ששת שלבי ההתערבות</h2>
+  theme("#7A5AF8");
+  return `<div class="wrap"><section class="hero"><p class="org">שירות פסיכולוגי חינוכי שדרות</p><h1>הערכת סיכון והתערבות באובדנות</h1>
+    <p class="lead">מדריך עבודה קליני למתמחות ומתמחים — מרגע קליטת הפנייה מבית הספר ועד לסגירת המעגל.</p>${mapSVG()}<a class="btn" href="#/s/1">התחילו בשלב 1</a></section>
+    <div class="sec-h"><h2>ששת שלבי ההתערבות</h2></div>
     <div class="stations">${STATIONS.map((s,i)=>`<a class="st" style="--k:${COLORS[i]}" href="#/s/${s.n}"><div class="num">${s.n}</div><h3>${esc(s.short)}</h3><p>${esc(s.card)}</p></a>`).join("")}</div>
-    <h2 class="sec">מצפן המתמחה — ארבעה כללי זהב</h2>
+    <div class="sec-h"><h2>מצפן המתמחה: ארבעה כללי זהב</h2></div>
     <div class="rules">${RULES.map((r,i)=>`<div class="rule" style="--k:${RULE_C[i]}"><div class="ic">${RULE_IC[i]}</div><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></div>`).join("")}</div></div>`;
 }
-
-function station(n, view){
-  const s = STATIONS.find(x=>x.n==n) || STATIONS[0], i = s.n-1;
-  setTheme(COLORS[i], ON[i]);
-  const tab = s.tabs.find(t=>t.key===view) || s.tabs[0];
-  let steps = "";
-  STATIONS.forEach((x,j)=>{ if(j) steps += `<i class="${j<=i?"done":""}" style="--a:${COLORS[j-1]};--b:${COLORS[j]}"></i>`;
-    steps += `<a class="${j===i?"active":j<i?"done":""}" style="--k:${COLORS[j]};--kon:${ON[j]}" href="#/s/${x.n}" aria-label="שלב ${x.n}: ${esc(x.short)}">${x.n}</a>`; });
-  const tabs = s.tabs.length>1 ? `<nav class="tabs">${s.tabs.map(t=>`<a class="${t===tab?"active":""}" href="#/s/${s.n}/${t.key}">${esc(t.label)}</a>`).join("")}</nav>` : "";
+function station(n,view){
+  const s=STATIONS.find(x=>x.n==n)||STATIONS[0],i=s.n-1; theme(COLORS[i],ON[i]);
+  const tab=s.tabs.find(t=>t.key===view)||s.tabs[0];
+  let steps="";STATIONS.forEach((x,j)=>{if(j)steps+=`<i class="${j<=i?"done":""}" style="--a:${COLORS[j-1]};--b:${COLORS[j]}"></i>`;steps+=`<a class="${j===i?"on":j<i?"done":""}" style="--k:${COLORS[j]};--kon:${ON[j]}" href="#/s/${x.n}" aria-label="שלב ${x.n}: ${esc(x.short)}">${x.n}</a>`;});
+  const tabs=s.tabs.length>1?`<nav class="seg">${s.tabs.map(t=>`<a class="${t===tab?"on":""}" href="#/s/${s.n}/${t.key}">${esc(t.label)}</a>`).join("")}</nav>`:"";
   return `<div class="wrap"><nav class="steps">${steps}</nav>
-    <header class="banner"><div class="big">${s.n}</div><div class="txt"><div class="kick">שלב ${s.n} מתוך 6 · ${esc(s.short)}</div><h1>${esc(s.title)}</h1><p>${esc(s.sub)}</p></div></header>
-    ${tabs}${tab.sections.map(renderSection).join("")}</div>`;
+    <header class="ph"><div><div class="kick">שלב ${s.n} מתוך 6 · ${esc(s.short)}</div><h1>${esc(s.title)}</h1><p>${esc(s.sub)}</p></div><div class="big" aria-hidden="true">${s.n}</div></header>
+    ${tabs}${tab.sections.map((sec,k)=>section(sec,`s${s.n}-${tab.key}-${k}`)).join("")}</div>`;
 }
 
-let chainIdx = 0, chainStop = false, safetyIdx = 0;
-
-function toolPage(key, sub){
-  const m = TOOLMETA[key] || TOOLMETA.columbia; setTheme(m.c);
-  const tabs = `<nav class="tabs">${TOOLS.map(t=>`<a class="${t.key===key?"active":""}" href="#/t/${t.key}">${TOOLMETA[t.key].ic} ${esc(t.label)}</a>`).join("")}</nav>`;
-  const banner = (title, sub) => `<header class="banner" style="margin-top:14px"><div class="ico">${m.ic}</div><div class="txt"><div class="kick">ארגז כלים קליני</div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></header>`;
-  let body = "";
-  if(key==="columbia"){
-    const ax = COLUMBIA[sub] ? sub : "A";
-    body = banner("סולם קולומביה","שלושה צירים: מדרג החשיבה, סולם העוצמה וקטגוריות ההתנהגות.") +
-      `<nav class="tabs sub">${Object.entries(COLUMBIA).map(([k,v])=>`<a class="${k===ax?"active":""}" href="#/t/columbia/${k}">${esc(v.label)}</a>`).join("")}</nav>` + COLUMBIA[ax].sections.map(renderSection).join("");
+/* ---------- tools ---------- */
+const SIMQ=[
+ {n:1,t:"משאלת מוות פסיבית",q:"״האם איחלת לעצמך למות או ללכת לישון ולא להתעורר?״"},
+ {n:2,t:"מחשבות אובדניות פעילות לא ספציפיות",q:"״האם היו לך ממש מחשבות להתאבד או להרוג את עצמך?״"},
+ {n:3,t:"מחשבות עם שיטה — ללא כוונת ביצוע",q:"״האם חשבת איך היית עושה את זה?״"},
+ {n:4,t:"מחשבות עם כוונה מסוימת — ללא תוכנית מפורטת",q:"״האם היו לך מחשבות כאלה והייתה לך איזושהי כוונה לפעול לפיהן?״"},
+ {n:5,t:"כוונה ותוכנית מוגדרת ומפורטת",q:"״האם תכננת או התחלת לתכנן את הפרטים של איך ומתי לעשות זאת, והאם בכוונתך להוציא זאת לפועל?״"},
+ {n:6,t:"התנהגות אובדנית — בעבר ולאחרונה",q:"״האם אי-פעם עשית משהו, התחלת לעשות משהו או התכוננת לעשות משהו כדי לסיים את חייך?״"},
+ {n:7,t:"מועד ההתנהגות",q:"האם זה קרה בשלושת החודשים האחרונים?"}];
+let SIM={a:{},cur:1};
+function simNext(){const a=SIM.a;
+  if(a[1]===undefined) return 1; if(a[2]===undefined) return 2;
+  if(a[2]){for(const k of [3,4,5]) if(a[k]===undefined) return k;}
+  if(a[6]===undefined) return 6; if(a[6]&&a[7]===undefined) return 7; return 0;}
+function simAnswer(v){SIM.a[SIM.cur]=v;SIM.cur=simNext();drawSim();}
+function simReset(){SIM={a:{},cur:1};drawSim();}
+function simBack(){const keys=Object.keys(SIM.a).map(Number);if(!keys.length)return;const last=Math.max(...keys);delete SIM.a[last];SIM.cur=last;drawSim();}
+function drawSim(){
+  const el=document.getElementById("sim");if(!el)return;const a=SIM.a;
+  const prog=[1,2,3,4,5,6].map(k=>{const skipped=!a[2]&&a[2]!==undefined&&k>=3&&k<=5;return `<i class="${k===SIM.cur?"cur":a[k]===true?"y":a[k]===false?"n":skipped?"s":""}"></i>`}).join("");
+  if(SIM.cur){
+    const q=SIMQ[SIM.cur-1];
+    const hint=SIM.cur===2?"אם התשובה לא — מדלגים על 3 עד 5 ועוברים לשאלה 6.":SIM.cur===6?"שאלת חובה בכל הערכה, גם כששאלות 1 ו־2 שליליות.":SIM.cur===7?"התנהגות אובדנית בשלושת החודשים האחרונים היא מהממצאים המדאיגים ביותר.":"";
+    el.innerHTML=`<div class="sim"><div class="sim-top"><small>סימולציה לתרגול · שום תשובה לא נשמרת</small>${Object.keys(a).length?`<button class="btn ghost sm" onclick="simBack()">חזרה</button>`:""}</div>
+      <div class="sim-prog">${prog}</div><div class="qn">${SIM.cur<7?`שאלה ${SIM.cur}`:"שאלת המשך לשאלה 6"}</div><h3>${esc(q.t)}</h3>
+      <div class="quote"><small>ניסוח מומלץ בשיחה</small><div>${esc(q.q)}</div></div>${hint?`<p class="note">${esc(hint)}</p>`:""}
+      <div class="yn"><button class="y" onclick="simAnswer(true)">כן</button><button class="n" onclick="simAnswer(false)">לא</button></div></div>`;
+    return;
   }
-  if(key==="chain") body = banner("ניתוח שרשרת","מפת השרשרת הקלינית — מהטריגר ועד התוצאה, ואיפה אפשר לעצור.") +
-    `<div class="nav-row" style="margin:0 0 16px"><span class="rubik" style="font-weight:600;color:var(--muted)">לחצו על חוליה כדי לפתוח אותה</span><button class="btn ghost" onclick="chainStop=!chainStop;drawChain();this.textContent=chainStop?'הצג רצף מלא':'הדגם עצירה בחוליה 4'">${chainStop?"הצג רצף מלא":"הדגם עצירה בחוליה 4"}</button></div>
-    <div class="chain" id="chain"></div>` + renderSection({type:"list", title:"מטרות הכלי בהערכת הסיכון", items:[
-      ["ניתוח מיקרו-רזולוטיבי בזמן אמת","פירוק האירוע להילוך איטי תוך כדי ההערכה כדי להבין מה הוביל למה."],
-      ["עשיית סדר בכאוס","התהליך מייצר רצף הגיוני עבור המטופל: מה שנחווה כהתקף פתאומי מקבל מבנה של סיבה ותוצאה."],
-      ["היעד הקליני — איתור מיומנות הוויסות החסרה","זיהוי מדויק של החוליה בשרשרת שבה חסרה מיומנות ויסות, כדי לבנות סביבה את תוכנית הביטחון והטיפול."]]});
-  if(key==="safety") body = banner("תוכנית ביטחון","שישה צעדים מדורגים — הרציונל, הניסוח מול הילד/ה ותפקיד ההורים.") + `<div id="safety"></div>`;
-  if(key==="questionnaires") body = banner("שאלונים משלימים","שאלוני דיווח עצמי מעמיקים את התמונה הקלינית, אך אינם מחליפים שיחה ישירה והעברת סולם קולומביה.") +
-    `<div class="mx" style="margin-top:22px">` + QUESTIONNAIRES.map((q,i)=>`<div class="lv" style="--k:${["#2E7CF6","#0FA3A3","#7A5AF8","#D6458B","#F2A007"][i]}"><div class="lv-h"><b dir="auto">${esc(q[0])}</b><span>${esc(q[1])}</span></div>
-      <div class="lv-b"><div><small>מטרה קלינית</small>${esc(q[2])}</div><div><small>דגשים להעברה</small>${esc(q[3])}</div></div></div>`).join("") + `</div>`;
+  const worst=(a[4]||a[5]||(a[6]&&a[7]));
+  let r;
+  if(worst) r={c:"#C2282E",h:"נמצאו תשובות מהמדאיגות ביותר בסולם",p:"מפתחי הסולם מגדירים ״כן״ לשאלות 4 או 5, או התנהגות אובדנית בשלושת החודשים האחרונים, כממצאים המדאיגים ביותר. בדקו מיד מול הקווים האדומים (שלב 1) והמטריצה (שלב 4), והתייעצו עם המדריך בזמן אמת."};
+  else if(a[3]) r={c:"#E07A1F",h:"מחשבות אובדניות עם שיטה",p:"המשיכו להעמקה בציר העוצמה ובשקילת סיכון מול חוסן, וגבשו רמת סיכון במטריצה."};
+  else if(a[1]||a[2]) r={c:"#B98A00",h:"מחשבות על מוות או התאבדות ללא שיטה",p:"גם כוונה חלקית נחשבת. המשיכו לבירור העוצמה ולגורמי הסיכון והחוסן."};
+  else if(a[6]) r={c:"#7A5AF8",h:"היסטוריה של התנהגות אובדנית",p:"ניסיון אובדני בעבר הוא המנבא החזק ביותר לסיכון עתידי. שלבו את המידע בשקילת הסיכון."};
+  else r={c:"#1E8A4C",h:"לא דווחו מחשבות או התנהגות אובדנית",p:"הסולם הוא כלי עזר. שקלו את מכלול התמונה הקלינית לפני סיכום."};
+  const rows=[1,2,3,4,5,6].map(k=>{const v=a[k];const t=v===true?`<span class="tag y">כן${k===6&&a[7]?" · ב־3 חודשים":""}</span>`:v===false?`<span class="tag n">לא</span>`:`<span class="tag s">דולג</span>`;return `<div><b>${k}</b><span>${esc(SIMQ[k-1].t)}</span>${t}</div>`}).join("");
+  el.innerHTML=`<div class="sim"><div class="sim-prog">${prog}</div><div class="res" style="background:${r.c}"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div>
+    <div class="ans">${rows}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="simReset()">תרגול חדש</button><a class="btn ghost" href="#/s/4">למטריצת הסיכון</a></div>
+    <p class="note">כלי ללמידה ולתרגול בלבד. ההחלטה הקלינית נעשית לפי פרוטוקול השירות ובהתייעצות עם הדרכה.</p></div>`;
+}
+const DIMS=[["תדירות המחשבות","ממחשבה נדירה ועד מחשבות יומיומיות ובלתי פוסקות.","פחות מפעם בשבוע","הרבה פעמים ביום"],["משך המחשבות","משניות חולפות ועד שעות ממושכות ללא הפוגה.","חולף, שניות","שעות ממושכות"],["יכולת שליטה","עד כמה מסוגלים להסיח את הדעת ולהרחיק את המחשבה.","שליטה קלה","אין שליטה"],["גורמים מרתיעים","עד כמה משפחה, אמונה או פחד מכאב בולמים מעבר לפעולה.","בולמים בוודאות","לא בולמים"],["סיבות למחשבה","הקלה מכאב נפשי בלתי נסבל לעומת מניעים בין-אישיים.","מניעים בין-אישיים","להפסיק את הכאב"]];
+let INT=[0,0,0,0,0];
+const SC=["#22A55B","#8DBB2E","#E0B000","#F08A24","#E5484D"];
+function drawCalc(){
+  const el=document.getElementById("calc");if(!el)return;
+  const sum=INT.reduce((a,b)=>a+b,0),done=INT.every(v=>v>0);
+  const pos=Math.max(0,Math.min(1,(Math.max(sum,5)-5)/20));
+  const v=!done?{c:"rgba(255,255,255,.1)",t:`דרגו את כל חמשת הממדים (${INT.filter(x=>x).length}/5)`}:sum>=20?{c:"#E5484D",t:"מעל סף החומרה — עוצמה גבוהה"}:sum>=15?{c:"#F08A24",t:"עוצמה משמעותית, מתחת לסף"}:{c:"#22A55B",t:"עוצמה נמוכה יחסית"};
+  el.innerHTML=`<div class="calc"><div class="dims">${DIMS.map((d,i)=>`<div class="dim"><h4>${i+1}. ${esc(d[0])}</h4><p>${esc(d[1])}</p>
+     <div class="dots5" role="radiogroup" aria-label="${esc(d[0])}">${[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="${INT[i]===n}" class="${INT[i]===n?"on":""}" style="--k:${SC[n-1]}" onclick="INT[${i}]=${n};drawCalc()">${n}</button>`).join("")}</div>
+     <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px"><span>${esc(d[2])}</span><span>${esc(d[3])}</span></div></div>`).join("")}</div>
+   <div class="gauge"><div class="of">ציון עוצמה</div><div class="sum">${sum||"—"}</div><div class="of">מתוך 25 · סף חומרה 20</div>
+     <div class="meter"><span class="thr" title="סף 20"></span><span class="pin" style="inset-inline-start:calc(${pos*100}% - 12px)"></span></div><div class="lbls"><span>5</span><span>25</span></div>
+     <div class="verdict" style="background:${v.c}">${esc(v.t)}</div>
+     <button class="btn ghost sm" style="margin-top:14px" onclick="INT=[0,0,0,0,0];drawCalc()">איפוס</button>
+     <p style="font-size:13px;color:#B9BEE0;margin-top:12px">מתייחסים לסוג המחשבה החמור ביותר שדווח. לתרגול בלבד, שום ערך לא נשמר.</p></div></div>`;
+}
+let chainIdx=0,chainStop=false;
+function drawChain(){
+  const el=document.getElementById("chain");if(!el)return;
+  let bar="";CHAIN.forEach((c,i)=>{if(i) bar+=`<span class="cl ${i===4?"win":""} ${i===4&&chainStop?"stop":""}"></span>`;
+    bar+=`<button class="cn ${i===chainIdx?"on":""} ${chainStop&&i>=4?"off":""}" onclick="chainIdx=${i};drawChain()" aria-pressed="${i===chainIdx}"><span class="o">${i+1}</span><b>${esc(c[0])}</b></button>`;});
+  const c=CHAIN[chainIdx];
+  el.innerHTML=`<div class="chainbar">${bar}</div>${chainStop?`<div class="stopnote"><b>נקודת ויסות: השרשרת נקטעה בחוליה 4.</b> זיהוי האיתות הגופני והפעלת מיומנות ויסות בולמים את המעבר להתנהגות אובדנית.</div>`:""}
+    <div class="cpanel"><div class="k">חוליה ${chainIdx+1} מתוך 6 · ${esc(c[1])}${chainStop&&chainIdx>=4?(chainIdx===4?" · נחסם":" · נמנע בעצירה"):""}</div><h3>${esc(c[0])}</h3><p style="color:var(--soft)">${esc(c[2])}</p>
+    <div class="quote"><small>שאלה מנחה בשיחה<button class="copy" onclick="copyQ(this)">העתקה</button></small><div>${esc(c[3])}</div></div>
+    <div class="panel-nav" style="padding:14px 0 0;border:0"><button class="btn ghost sm" ${chainIdx===0?"disabled":""} onclick="chainIdx--;drawChain()">הקודמת</button><button class="btn sm" ${chainIdx===5?"disabled":""} onclick="chainIdx++;drawChain()">הבאה</button></div></div>`;
+}
+let sIdx=0;
+function drawSafety(){
+  const el=document.getElementById("safety");if(!el)return;const s=SAFETY[sIdx];
+  el.innerHTML=`<div class="spills">${SAFETY.map((_,i)=>`<button class="${i===sIdx?"on":i<sIdx?"done":""}" onclick="sIdx=${i};drawSafety()" aria-label="צעד ${i+1}">${i+1}</button>`).join("")}</div>
+   <div class="sstep" id="sstep"><div class="sstep-h"><div class="big">${sIdx+1}</div><div><small>צעד ${sIdx+1} מתוך 6</small><h3>${esc(s[0])}</h3></div></div>
+   <div class="blks"><div class="blk b"><small>ניסוח מומלץ מול הילד/ה</small>${esc(s[2])}</div><div class="blk a"><small>רציונל קליני</small>${esc(s[1])}</div><div class="blk c"><small>תפקיד ההורים בצעד זה</small>${esc(s[3])}</div></div>
+   <div class="ladder-v"><span></span></div><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)"><span>כוחות פנימיים</span><span>עזרה חיצונית ומיון</span></div>
+   <div class="panel-nav" style="padding:14px 0 0;border:0"><button class="btn ghost sm" ${sIdx===0?"disabled":""} onclick="sIdx--;drawSafety()">הצעד הקודם</button><button class="btn sm" ${sIdx===5?"disabled":""} onclick="sIdx++;drawSafety()">הצעד הבא</button></div></div>`;
+  swipe(document.getElementById("sstep"),d=>{sIdx=Math.max(0,Math.min(5,sIdx+d));drawSafety();});
+}
+function swipe(el,cb){if(!el)return;let x0=null;el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)cb(dx>0?1:-1);x0=null;});}
+
+function toolPage(key,sub){
+  const m=TOOLMETA[key]||TOOLMETA.columbia; theme(m.c);
+  const tabs=`<nav class="seg">${TOOLS.map(t=>`<a class="${t.key===key?"on":""}" href="#/t/${t.key}">${TOOLMETA[t.key].ic} ${esc(t.label)}</a>`).join("")}</nav>`;
+  const head=(t,s)=>`<header class="ph"><div><div class="kick">ארגז כלים קליני</div><h1>${esc(t)}</h1><p>${esc(s)}</p></div><div class="ico" aria-hidden="true">${m.ic}</div></header>`;
+  let body="";
+  if(key==="columbia"){
+    const v=["sim","A","B","C"].includes(sub)?sub:"sim";
+    const sv=[["sim","🎯 סימולטור סינון"],["A","ציר א׳ · חשיבה"],["B","ציר ב׳ · עוצמה"],["C","ציר ג׳ · התנהגות"]];
+    body=head("סולם קולומביה","תרגול סינון אינטראקטיבי לפי סדר השאלות הרשמי, מחשבון עוצמה וקטגוריות ההתנהגות.")+
+      `<nav class="seg dark">${sv.map(([k,l])=>`<a class="${k===v?"on":""}" href="#/t/columbia/${k}">${l}</a>`).join("")}</nav>`;
+    if(v==="sim") body+=`<div id="sim"></div>`;
+    if(v==="A") body+=COLUMBIA.A.sections.map((s,k)=>section(s,`cA-${k}`)).join("");
+    if(v==="B") body+=`<div class="block-h"><h2>מחשבון חמשת ממדי העוצמה</h2></div><div id="calc"></div>`;
+    if(v==="C") body+=COLUMBIA.C.sections.map((s,k)=>section(s,`cC-${k}`)).join("");
+  }
+  if(key==="chain") body=head("ניתוח שרשרת","מהטריגר ועד התוצאה: לחצו על חוליה, ובדקו איפה אפשר לעצור.")+
+    `<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn ghost sm" onclick="chainStop=!chainStop;if(chainStop&&chainIdx<3)chainIdx=3;drawChain();this.textContent=chainStop?'הצג רצף מלא':'הדגם עצירה בחוליה 4'">${chainStop?"הצג רצף מלא":"הדגם עצירה בחוליה 4"}</button></div><div id="chain"></div>`+
+    listBlock({title:"מטרות הכלי בהערכת הסיכון",items:[["ניתוח מיקרו-רזולוטיבי בזמן אמת","פירוק האירוע להילוך איטי תוך כדי ההערכה כדי להבין מה הוביל למה."],["עשיית סדר בכאוס","התהליך מייצר רצף הגיוני עבור המטופל: מה שנחווה כהתקף פתאומי מקבל מבנה של סיבה ותוצאה."],["היעד הקליני — איתור מיומנות הוויסות החסרה","זיהוי מדויק של החוליה בשרשרת שבה חסרה מיומנות ויסות, כדי לבנות סביבה את תוכנית הביטחון והטיפול."]]},"ch");
+  if(key==="safety") body=head("תוכנית ביטחון","שישה צעדים מדורגים, מכוחות פנימיים ועד עזרה חיצונית. אפשר להחליק בין הצעדים.")+`<div id="safety"></div>`;
+  if(key==="questionnaires") body=head("שאלונים משלימים","שאלוני דיווח עצמי מעמיקים את התמונה הקלינית, אך אינם מחליפים שיחה ישירה והעברת סולם קולומביה.")+`<div id="q"></div>`;
   return `<div class="wrap">${tabs}${body}</div>`;
 }
 
-function drawChain(){
-  const el = document.getElementById("chain"); if(!el) return;
-  let h = "";
-  CHAIN.forEach((c,i)=>{
-    if(i===4) h += chainStop
-      ? `<div class="window stop">נקודת ויסות: השרשרת נקטעה בחוליה 4<p>זיהוי האיתות הגופני והפעלת מיומנות ויסות בולמים את המעבר להתנהגות אובדנית.</p></div>`
-      : `<div class="window">חלון התערבות לעצירה וויסות, בין חוליה 4 ל־5</div>`;
-    const open = i===chainIdx, blocked = chainStop && i>=4;
-    h += `<button class="link ${open?"open":""} ${blocked?"blocked":""}" aria-expanded="${open}" onclick="chainIdx=${i};drawChain()">
-      <span class="ln">${i+1}</span><div><h4>${esc(c[0])} <span class="tag">${esc(c[1])}${blocked?(i===4?" · נחסם":" · נמנע בעצירה"):""}</span></h4>
-      ${open?`<div class="body"><p style="margin:0">${esc(c[2])}</p><div class="quote"><small>שאלה מנחה בשיחה</small><div>${esc(c[3])}</div></div>
-      <div class="nav-row"><span style="color:var(--muted);font-size:15px">חוליה ${i+1} מתוך 6</span><span style="display:flex;gap:8px">
-        <span class="btn ghost" role="button" onclick="event.stopPropagation();chainIdx=Math.max(0,${i-1});drawChain()">הקודמת</span>
-        <span class="btn" role="button" onclick="event.stopPropagation();chainIdx=Math.min(5,${i+1});drawChain()">הבאה</span></span></div></div>`:""}
-      </div></button>`;
-  });
-  el.innerHTML = h;
-}
+/* ---------- interactions ---------- */
+function toggleAll(btn){const box=btn.closest(".block").querySelector(".accs");const ds=[...box.querySelectorAll("details")];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);btn.textContent=open?"סגירת הכל":"פתיחת הכל";}
+function copyQ(b){const t=b.closest(".quote").querySelector("div").textContent;navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{b.textContent="הועתק ✓";setTimeout(()=>b.textContent="העתקה",1400)}).catch(()=>{});event&&event.preventDefault();}
+function layoutMode(){const desk=isDesk();document.querySelectorAll(".accs").forEach(box=>{box.classList.toggle("static",desk);if(desk)box.querySelectorAll("details").forEach(d=>d.open=true);});
+  document.querySelectorAll(".static summary").forEach(s=>s.onclick=e=>{if(isDesk())e.preventDefault();});
+  document.querySelectorAll(".toggle-all").forEach(b=>b.style.display=desk?"none":"");}
 
-function drawSafety(){
-  const el = document.getElementById("safety"); if(!el) return;
-  const s = SAFETY[safetyIdx];
-  el.innerHTML = `<div class="prog">${SAFETY.map((_,i)=>`<button class="${i<=safetyIdx?"on":""}" aria-label="צעד ${i+1}" onclick="safetyIdx=${i};drawSafety()"></button>`).join("")}</div>
-   <div class="step"><div class="step-h"><div class="big">${safetyIdx+1}</div><div><small>צעד ${safetyIdx+1} מתוך 6</small><h3>${esc(s[0])}</h3></div></div>
-   <div class="blks"><div class="blk b"><small>ניסוח מומלץ מול הילד/ה</small>${esc(s[2])}</div>
-   <div class="blk a"><small>רציונל קליני</small>${esc(s[1])}</div>
-   <div class="blk c"><small>תפקיד ההורים בצעד זה</small>${esc(s[3])}</div></div>
-   <div class="nav-row"><button class="btn ghost" ${safetyIdx===0?"disabled":""} onclick="safetyIdx--;drawSafety()">הצעד הקודם</button>
-   <button class="btn" ${safetyIdx===5?"disabled":""} onclick="safetyIdx++;drawSafety()">הצעד הבא</button></div></div>`;
+/* ---------- search ---------- */
+let INDEX=[];
+function buildIndex(){
+  STATIONS.forEach(s=>s.tabs.forEach(t=>t.sections.forEach((sec,k)=>{if(sec.type==="list")sec.items.forEach((it,i)=>INDEX.push({t:it[0],d:it[1]+" "+(it[2]||""),where:`שלב ${s.n}: ${s.short}${t.label?" · "+t.label:""}`,href:`#/s/${s.n}/${t.key}`,id:`s${s.n}-${t.key}-${k}-${i}`}));
+    if(sec.type==="callout")INDEX.push({t:sec.title,d:sec.text,where:`שלב ${s.n}: ${s.short}`,href:`#/s/${s.n}/${t.key}`});})));
+  MATRIX.forEach(r=>INDEX.push({t:r[0],d:r.slice(1).join(" "),where:"שלב 4 · מטריצת דרגות הסיכון",href:"#/s/4/matrix"}));
+  FACTORS.forEach(r=>INDEX.push({t:"סיכון מול חוסן: "+r[0],d:r.slice(1).join(" "),where:"שלב 4 · סיכון מול חוסן",href:"#/s/4/factors"}));
+  ["A","C"].forEach(ax=>COLUMBIA[ax].sections.forEach(sec=>sec.items&&sec.items.forEach(it=>INDEX.push({t:it[0],d:it[1]+" "+(it[2]||""),where:"סולם קולומביה · "+COLUMBIA[ax].label,href:"#/t/columbia/"+ax}))));
+  CHAIN.forEach((c,i)=>INDEX.push({t:"חוליה "+(i+1)+": "+c[0],d:c.slice(1).join(" "),where:"ניתוח שרשרת",href:"#/t/chain",chain:i}));
+  SAFETY.forEach((s,i)=>INDEX.push({t:"צעד "+(i+1)+": "+s[0],d:s.slice(1).join(" "),where:"תוכנית ביטחון",href:"#/t/safety",safety:i}));
+  QUESTIONNAIRES.forEach((q,i)=>INDEX.push({t:q[0],d:q.slice(1).join(" "),where:"שאלונים משלימים",href:"#/t/questionnaires",q:i}));
+  RULES.forEach(r=>INDEX.push({t:r[0],d:r[1],where:"כללי זהב",href:"#/"}));
 }
+let RES=[],sel=0;
+function openSearch(){closeAll();document.getElementById("scrim").classList.add("on");document.getElementById("dlg").classList.add("on");const q=document.getElementById("q");q.value="";runSearch("");setTimeout(()=>q.focus(),30);}
+function openSheet(){closeAll();document.getElementById("scrim").classList.add("on");document.getElementById("sheet").classList.add("on");}
+function closeAll(){["scrim","dlg","sheet"].forEach(id=>document.getElementById(id).classList.remove("on"));}
+function hl(t,q){if(!q)return esc(t);const i=t.indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length));}
+function runSearch(q){q=q.trim();const box=document.getElementById("results");
+  if(!q){box.innerHTML=`<div class="empty">אפשר לחפש מילה או ביטוי, למשל ״הורים״, ״48 שעות״ או ״אמצעים״</div>`;RES=[];return;}
+  RES=INDEX.filter(x=>(x.t+" "+x.d).includes(q)).sort((a,b)=>(b.t.includes(q)?1:0)-(a.t.includes(q)?1:0)).slice(0,30);sel=0;
+  box.innerHTML=RES.length?RES.map((x,i)=>{const di=x.d.indexOf(q);const snip=di>=0&&!x.t.includes(q)?"…"+x.d.slice(Math.max(0,di-30),di+60)+"…":x.where;
+    return `<a href="${x.href}" class="${i===0?"sel":""}" onclick="goRes(${i});return false"><b>${hl(x.t,q)}</b><small>${di>=0&&!x.t.includes(q)?hl(snip,q)+" · "+esc(x.where):esc(x.where)}</small></a>`}).join(""):`<div class="empty">לא נמצאו תוצאות עבור ״${esc(q)}״</div>`;}
+function goRes(i){const x=RES[i];if(!x)return;closeAll();if(x.chain!==undefined)chainIdx=x.chain;if(x.safety!==undefined)sIdx=x.safety;if(x.q!==undefined)PK.q=x.q;
+  const go=()=>{render();if(x.id){const d=document.getElementById(x.id);if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"});d.animate([{boxShadow:"0 0 0 3px var(--c)"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});}}};
+  if(location.hash===x.href)go();else{PENDING=go;location.hash=x.href;}}
+let PENDING=null;
+document.getElementById("q").addEventListener("input",e=>runSearch(e.target.value));
+document.getElementById("q").addEventListener("keydown",e=>{const as=[...document.querySelectorAll("#results a")];
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+as.length)%Math.max(as.length,1);as.forEach((a,i)=>a.classList.toggle("sel",i===sel));as[sel]&&as[sel].scrollIntoView({block:"nearest"});}
+  if(e.key==="Enter")goRes(sel);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();openSearch();}});
 
-function parse(){
-  const p = location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
-  if(p[0]==="s") return {kind:"s", n:+p[1]||1, view:p[2]};
-  if(p[0]==="t") return {kind:"t", key:p[1]||"columbia", sub:p[2]};
-  return {kind:"home"};
-}
-
+/* ---------- router ---------- */
+function parse(){const p=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  if(p[0]==="s")return{kind:"s",n:+p[1]||1,view:p[2]};if(p[0]==="t")return{kind:"t",key:p[1]||"columbia",sub:p[2]};return{kind:"home"};}
 function render(){
-  const r = parse();
-  sidebar(r);
-  const app = document.getElementById("app"), fn = document.getElementById("footnav");
-  if(r.kind==="s"){
-    app.innerHTML = station(r.n, r.view);
-    const prev = r.n>1 ? `<a class="btn ghost" href="#/s/${r.n-1}"><span class="fl">${esc(STATIONS[r.n-2].short)}</span><span class="fs">שלב ${r.n-1}</span></a>` : `<a class="btn ghost" href="#/">מפת התהליך</a>`;
-    const next = r.n<6 ? `<a class="btn" href="#/s/${r.n+1}"><span class="fl">${esc(STATIONS[r.n].short)}</span><span class="fs">שלב ${r.n+1}</span></a>` : `<a class="btn" href="#/t/columbia">לארגז הכלים</a>`;
-    fn.innerHTML = prev + next; fn.hidden = false;
-    const s = STATIONS.find(x=>x.n==r.n); if(s) document.title = `שלב ${s.n}: ${s.short} — הערכת סיכון בשפ״ח שדרות`;
-  } else if(r.kind==="t"){
-    app.innerHTML = toolPage(r.key, r.sub); fn.hidden = true;
-    drawChain(); drawSafety();
-    const t = TOOLS.find(x=>x.key===r.key); if(t) document.title = `${t.label} — ארגז כלים קליני שפ״ח שדרות`;
-  } else {
-    app.innerHTML = home(); fn.hidden = true; document.title = "הערכת סיכון והתערבות באובדנות — שפ״ח שדרות";
-  }
-  toggleMenu(false);
-  document.querySelectorAll(".tabs a.active").forEach(el=>el.scrollIntoView({block:"nearest",inline:"center"}));
+  const r=parse();sidebar(r);botbar(r);const app=document.getElementById("app");
+  if(r.kind==="s"){app.innerHTML=station(r.n,r.view);const s=STATIONS.find(x=>x.n==r.n);if(s)document.title=`שלב ${s.n}: ${s.short} — הערכת סיכון בשפ״ח שדרות`;}
+  else if(r.kind==="t"){app.innerHTML=toolPage(r.key,r.sub);const t=TOOLS.find(x=>x.key===r.key);if(t)document.title=`${t.label} — ארגז כלים קליני שפ״ח שדרות`;}
+  else{app.innerHTML=home();document.title="הערכת סיכון והתערבות באובדנות — שפ״ח שדרות";}
+  ["matrix","factors","q"].forEach(drawPicker);drawSim();drawCalc();drawChain();drawSafety();layoutMode();
+  document.querySelectorAll(".seg .on").forEach(el=>el.scrollIntoView({block:"nearest",inline:"center"}));
 }
-function toggleMenu(open){
-  document.querySelector("aside").classList.toggle("open", open);
-  document.body.classList.toggle("menu-open", open);
-}
-window.addEventListener("hashchange", ()=>{ render(); window.scrollTo(0,0); });
-render();
+window.addEventListener("hashchange",()=>{closeAll();PK.matrix=PK.matrix;render();if(PENDING){const f=PENDING;PENDING=null;f();}else window.scrollTo(0,0);});
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(layoutMode,150);});
+buildIndex();render();
 </script>
 </body>
 </html>
