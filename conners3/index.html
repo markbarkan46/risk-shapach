@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחשבון ציוני גלם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0d0c);--ink:light-dark(#111,#eef3ef);--soft:light-dark(#5d625f,#a6aea9);--line:light-dark(#e3e6e4,#262a27);--mint:light-dark(#b8f5d0,#11261a);--mintInk:light-dark(#0a3b21,#b8f5d0);--bar:light-dark(#111,#b8f5d0);--track:light-dark(#ffffffa8,#ffffff14);--chip:light-dark(#f3f5f4,#181b19);--red:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,46px)/1.05 Rubik,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font:700 22px/1.15 Rubik,Arial,sans-serif;margin:0 0 10px}
+.lead{color:var(--soft);margin:0;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs button{font:600 16px Assistant,sans-serif;border:0;background:none;color:var(--ink);padding:8px 16px;border-radius:9px;cursor:pointer;min-height:44px}
+.tabs button small{display:block;font-size:13px;font-weight:400;opacity:.7;line-height:1}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid #1aa860;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:28px;align-items:start}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-bottom:14px}
+.card{background:var(--chip);border-radius:12px;padding:12px 14px}
+.card b{display:block;font-size:14px;margin-bottom:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.key span{white-space:nowrap}
+.key i{font:700 14px Rubik,sans-serif;font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--line);margin-inline-end:5px}
+#quick{width:100%;font:600 17px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.qh{font-size:13px;color:var(--soft);margin:5px 0 0}
+.items{columns:2 330px;column-gap:24px}
+.it{break-inside:avoid;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 6px;border-bottom:1px solid var(--line);border-radius:6px}
+.it:focus-within{background:var(--chip)}
+.it.flash{animation:fl 1.2s ease}
+@keyframes fl{0%,40%{background:var(--mint)}100%{background:transparent}}
+.num{font:700 18px Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.lab{font-size:14px;line-height:1.25;color:var(--soft)}
+.lab em{font-style:normal;display:inline-block;background:var(--mint);color:var(--mintInk);font-weight:700;font-size:12.5px;padding:0 6px;border-radius:5px;margin-inline-start:5px;cursor:help}
+.lab small{display:block;font-size:13px}
+.seg{display:flex;gap:3px}
+.seg button{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Rubik,sans-serif;cursor:pointer}
+.seg button:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.miss .num{color:var(--red)}
+.res{position:sticky;top:12px;background:var(--mint);color:var(--mintInk);border-radius:16px;padding:20px 20px 16px}
+.res h2{color:var(--mintInk)}
+.prog{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;flex-wrap:wrap}
+.prog strong{font:700 20px Rubik,sans-serif}
+.pbar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.pbar i{display:block;height:100%;background:var(--bar);transition:width .35s ease}
+.next{font:600 14px Assistant,sans-serif;background:none;border:0;color:var(--mintInk);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:44px}
+.done{font-weight:700;margin:0 0 6px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0 0 11px}
+.sc b{font:600 16px Assistant,sans-serif}
+.sc .n{font:700 26px/1 Rubik,sans-serif;text-align:left;white-space:nowrap;grid-row:span 2;align-self:center;font-variant-numeric:tabular-nums}
+.sc .n small{font:500 14px Rubik,sans-serif;opacity:.65}
+.tr{height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--bar);border-radius:5px;transition:width .35s ease}
+.sub{font-size:13px;opacity:.75;grid-column:1/-1}
+.vh{font:600 14px Assistant,sans-serif;border-top:1px solid color-mix(in srgb,var(--mintInk) 25%,transparent);padding-top:10px;margin:4px 0 8px}
+.vrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.vrow span:last-child{font:700 18px Rubik,sans-serif;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 15px Assistant,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--mintInk);background:transparent;color:var(--mintInk);cursor:pointer}
+.btn.pri{background:var(--mintInk);color:var(--mint)}
+.hint{font-size:14px;color:var(--soft);margin:12px 0 0}
+.bar{display:none}
+.fx{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--soft)}
+td.c{white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left;overflow-wrap:anywhere;background:var(--chip);padding:2px 6px;border-radius:5px}
+.flag{font-size:13px;font-weight:700;color:var(--red)}
+.sumrow td{font-weight:700;background:var(--chip)}
+summary{cursor:pointer;font:700 22px Rubik,sans-serif;padding:6px 0;min-height:44px}
+.note{font-size:14px;color:var(--soft);max-width:80ch}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}
+ .bar{display:flex;position:sticky;bottom:0;z-index:5;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);padding:8px max(4vw,16px) calc(8px + env(safe-area-inset-bottom,0px));font-weight:600}
+ .bar a{color:var(--bg);font-weight:700;white-space:nowrap}
+ .bar .pbar{flex:1;margin:0;background:color-mix(in srgb,var(--bg) 25%,transparent)}.bar .pbar i{background:var(--bg)}}
+@media(max-width:640px){.tools{grid-template-columns:minmax(0,1fr)}.seg button{width:38px;height:44px}.it{grid-template-columns:1.8em minmax(0,1fr) auto;gap:2px 8px;padding:7px 2px}.res{padding:16px 16px 12px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.tr i,.pbar i{transition:none}.it.flash{animation:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>קונרס 3, גרסה קצרה: ציוני גלם</h1>
+      <p class="lead">בוחרים דיווח, מזינים את התשובות מהטופס, והציונים מחושבים תוך כדי.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="tools">
+        <div class="card"><b>סולם התשובות</b>
+          <div class="key"><span><i>0</i>בכלל לא</span><span><i>1</i>קצת</span><span><i>2</i>די הרבה</span><span><i>3</i>מאוד</span></div>
+        </div>
+        <div class="card"><label for="quick"><b>הקלדה מהירה</b></label>
+          <input id="quick" dir="ltr" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="13021 20311 …">
+          <p class="qh">כל הציונים לפי הסדר, מפריט 1. נקודה מדלגת על פריט.</p>
+        </div>
+      </div>
+      <div class="items" id="items"></div>
+      <p class="hint">טיפ: אחרי לחיצה על פריט אפשר להקליד 0–3 במקלדת, והסמן עובר לבד לפריט הבא. חיצים למעלה ולמטה מזיזים בין פריטים, ומחיקה מנקה את התשובה. <em style="font-style:normal;background:var(--mint);color:var(--mintInk);font-weight:700;padding:0 6px;border-radius:5px">הפוך</em> מסמן פריט שנספר לפי כלל מיוחד; העבירו עליו את העכבר כדי לראות את הכלל.</p>
+    </div>
+    <aside class="res" aria-live="polite" id="res"></aside>
+  </div>
+</div></section>
+<div class="bar" id="bar"></div>
+<section class="band fx"><div class="wrap">
+  <details>
+    <summary>איך מחושב כל פריט <span id="fxName"></span></summary>
+    <p class="note" id="fxNote"></p>
+    <div class="scroll"><table id="fx"></table></div>
+  </details>
+</div></section>
+<script>
+{
+const T='ציון בשאלון';
+const FORMS={
+ self:{name:'דיווח עצמי',table:'Table1',
+  scales:[['D','חוסר קשב'],['E','היפראקטיביות'],['F','בעיות לימודיות'],['G','תוקפנות'],['H','קשרים משפחתיים'],['I','רושם חיובי',1],['J','רושם שלילי',1]],
+  items:'E;I=0;D;E;D;J01;I=0;G;F;G;J01;I=3;F;D;E;D;G;D;H;I=3;J01;H;J01;I=3;J01;H;D;I=3;E;G;E;G;F;H;J23;F;H;F;G'},
+ parent:{name:'דיווח הורה',table:'Table14',origSumTo:40,
+  scales:[['D','חוסר קשב'],['E','היפראקטיביות'],['F','בעיות לימודיות'],['G','תפקודים ניהוליים'],['H','תוקפנות'],['I','קשרים חברתיים'],['J','רושם חיובי',1],['K','רושם שלילי',1]],
+  items:'H;J=3;E;I;E;I;E;F;K>=2;F;K>=2;J=0;E;H;G;K01;D;I;H;G;H;K>=2;H;E;F;H;D;E;K>=2;D;J=3;G;K01;D;G;F;J=3;I;F;J=3;D;J=0;I'},
+ teacher:{name:'דיווח מורה',table:'Table145',
+  scales:[['D','חוסר קשב'],['E','היפראקטיביות'],['F','בעיות ניהוליות'],['G','תוקפנות'],['H','קשרים חברתיים'],['I','רושם חיובי',1],['J','רושם שלילי',1]],
+  items:'E;I=0;D;I=1;G;J>1;G;E;J<2;D;H;G;J<2;F;G;F;G;F;I=3;H;J>1;E;F3-;E;I=3;D;H;F;H;E;I=3;E;J>1;I=3;F;D;H;J>1;D'}
+};
+const FLAGS={self:{35:'שאר פריטי "רושם שלילי" בדיווח זה סופרים ציון 0 או 1; כאן 2 או 3'},teacher:{4:'שאר פריטי "רושם חיובי" סופרים 0 או 3; כאן 1',9:'כאן סופרים ציון מתחת ל-2, ושאר פריטי "רושם שלילי" סופרים מעל 1',13:'כאן סופרים ציון מתחת ל-2, ושאר פריטי "רושם שלילי" סופרים מעל 1'}};
+const parse=s=>{const col=s[0],r=s.slice(1);
+  if(!r)return{col,t:'d'};
+  if(r==='01')return{col,t:'in',v:[0,1]};
+  if(r==='23')return{col,t:'in',v:[2,3]};
+  if(r==='3-')return{col,t:'rev'};
+  const m=r.match(/^(>=|=|>|<)(\d)$/);return{col,t:m[1],v:+m[2]}};
+const calc=(r,x)=>{if(x==null)return null;switch(r.t){case'd':return x;case'rev':return 3-x;case'in':return r.v.includes(x)?1:0;case'=':return x===r.v?1:0;case'>=':return x>=r.v?1:0;case'>':return x>r.v?1:0;case'<':return x<r.v?1:0}};
+const words=r=>{switch(r.t){case'd':return'הציון עצמו';case'rev':return'3 פחות הציון';case'in':return`1 אם הציון ${r.v[0]} או ${r.v[1]}, אחרת 0`;case'=':return`1 אם הציון ${r.v}, אחרת 0`;case'>=':return`1 אם הציון ${r.v} ומעלה, אחרת 0`;case'>':return`1 אם הציון מעל ${r.v}, אחרת 0`;case'<':return`1 אם הציון מתחת ל-${r.v}, אחרת 0`}};
+for(const k in FORMS){const f=FORMS[k];f.rules=f.items.split(';').map(parse);f.key=k}
+const xl=(f,r,row)=>{const ref=`${f.table}[[#This Row],[${T}]]`;
+  if(r.t==='in'){const a=f.key==='self'?`C${row}`:ref;return`=IF(OR(${a}=${r.v[0]}, ${a}=${r.v[1]}), 1, 0)`}
+  if(r.t==='d')return'='+ref;if(r.t==='rev')return'=3-'+ref;return`=IF(${ref}${r.t}${r.v}, 1, 0)`};
+const state={tab:'self',vals:{}};
+try{const s=JSON.parse(localStorage.getItem('rawscore-v2')||'null');if(s&&FORMS[s.tab])state.tab=s.tab}catch(e){}
+for(const k in FORMS)state.vals[k]=FORMS[k].rules.map(()=>null);
+let undo=null,undoTimer=0;
+const save=()=>{try{localStorage.setItem('rawscore-v2',JSON.stringify({tab:state.tab}))}catch(e){}};
+const $=id=>document.getElementById(id);
+const scaleName=(f,c)=>f.scales.find(s=>s[0]===c)[1];
+const cur=()=>state.vals[state.tab];
+function totals(f,vals){
+  return f.scales.map(([c,n,ind])=>{let raw=0,max=0,cnt=0;
+    f.rules.forEach((r,i)=>{if(r.col!==c)return;cnt++;max+=ind?1:3;const v=calc(r,vals[i]);if(v!=null)raw+=v});
+    return{c,n,ind,raw,max,cnt}})}
+function renderTabs(){$('tabs').innerHTML=Object.values(FORMS).map(f=>`<button role="tab" id="tab-${f.key}" aria-selected="${f.key===state.tab}" data-k="${f.key}">${f.name}<small>${f.rules.length} פריטים</small></button>`).join('')}
+function renderItems(){const f=FORMS[state.tab],vals=cur(),lastA=vals.reduce((m,v,i)=>v!=null?i:m,-1);
+  $('items').innerHTML=f.rules.map((r,i)=>{const v=vals[i],rev=r.t!=='d';
+    return`<div class="it${v==null&&i<lastA?' miss':''}" id="it-${i}" data-i="${i}"><span class="num">${i+1}</span><span class="lab">${scaleName(f,r.col)}${rev?`<em title="${words(r)}">הפוך</em>`:''}${rev&&v!=null?`<small>נספר: ${calc(r,v)}</small>`:''}</span><span class="seg" role="group" aria-label="פריט ${i+1}">${[0,1,2,3].map(n=>`<button aria-pressed="${v===n}" data-i="${i}" data-v="${n}" id="b-${i}-${n}">${n}</button>`).join('')}</span></div>`}).join('')}
+function renderRes(){const f=FORMS[state.tab],vals=cur(),t=totals(f,vals);
+  const done=vals.filter(v=>v!=null).length,N=vals.length,cl=t.filter(s=>!s.ind),va=t.filter(s=>s.ind);
+  const status=done===N?`<p class="done">✓ השאלון מלא</p>`:done?`<button class="next" id="next">מעבר לפריט החסר הבא (${N-done} חסרים)</button>`:`<p class="done" style="font-weight:400">עוד לא הוזנו תשובות</p>`;
+  $('res').innerHTML=`<h2>${f.name}</h2><div class="prog"><span>נענו</span><strong>${done} / ${N}</strong></div><div class="pbar"><i style="width:${done/N*100}%"></i></div>${status}`+
+  cl.map(s=>`<div class="sc"><b>${s.n}</b><span class="n">${s.raw}<small> / ${s.max}</small></span><div class="tr"><i style="width:${s.raw/s.max*100}%"></i></div><span class="sub">${s.cnt} פריטים</span></div>`).join('')+
+  `<div class="vh">סולמות תוקף: כמה תשובות חריגות</div>`+va.map(s=>`<div class="vrow"><span>${s.n}</span><span>${s.raw} / ${s.max}</span></div>`).join('')+
+  `<div class="acts"><button class="btn pri" id="copy">העתקת התוצאות</button>${undo?`<button class="btn" id="undo">ביטול הניקוי</button>`:`<button class="btn" id="clear"${done?'':' disabled'}>ניקוי</button>`}</div>`;
+  $('bar').innerHTML=`<span>${done}/${N}</span><span class="pbar"><i style="width:${done/N*100}%"></i></span><a href="#res">לתוצאות</a>`}
+function syncQuick(){if(document.activeElement===$('quick'))return;const v=cur();let s=v.map(x=>x==null?'.':x).join('').replace(/\.+$/,'');$('quick').value=s.replace(/(.{5})(?=.)/g,'$1 ')}
+function renderFx(){const f=FORMS[state.tab],fl=FLAGS[state.tab]||{},n=f.rules.length;$('fxName').textContent='· '+f.name;
+  $('fxNote').textContent=`הנוסחאות מהגיליון "${f.name}" (טבלה ${f.table}). עמודה C היא הציון בשאלון, וכל פריט מזין תא אחד בעמודת הסולם שלו.`;
+  $('fx').innerHTML=`<thead><tr><th>פריט</th><th>תא</th><th>סולם</th><th>נוסחה</th><th>במילים</th></tr></thead><tbody>`+
+  f.rules.map((r,i)=>`<tr><td class="c">${i+1}${r.t!=='d'?' · הפוך':''}</td><td class="c">${r.col}${i+2}</td><td>${scaleName(f,r.col)}</td><td><code>${xl(f,r,i+2)}</code></td><td>${words(r)}${fl[i+1]?`<div class="flag">כדאי לבדוק: ${fl[i+1]}</div>`:''}</td></tr>`).join('')+
+  f.scales.map(([c,nm])=>`<tr class="sumrow"><td>ציוני גלם</td><td class="c">${c}${n+2}</td><td>${nm}</td><td><code>=SUM(${c}2:${c}${n+1})</code></td><td>סכום כל הפריטים בעמודה${f.origSumTo?`<div class="flag">בקובץ המקורי הטווח עצר בשורה ${f.origSumTo}, ופריטים ${f.origSumTo}–${n} לא נספרו. כאן הם נספרים.</div>`:''}</td></tr>`).join('')+'</tbody>'}
+function refresh(){renderItems();renderRes();syncQuick()}
+function all(){renderTabs();refresh();renderFx();save()}
+function focusItem(j){const b=$(`b-${j}-0`);if(!b)return;b.focus();$(`it-${j}`).classList.add('flash')}
+function setVal(i,v,advance){const vals=cur();vals[i]=v;refresh();
+  if(advance&&i+1<vals.length)$(`b-${i+1}-0`).focus();else $(`b-${i}-${v??0}`)?.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){state.tab=b.dataset.k;undo=null;all();return}
+  if(b.dataset.v!=null){const i=+b.dataset.i,v=+b.dataset.v;setVal(i,cur()[i]===v?null:v,cur()[i]!==v);return}
+  if(b.id==='next'){const j=cur().findIndex(v=>v==null);if(j>=0)focusItem(j);return}
+  if(b.id==='clear'){undo={tab:state.tab,vals:cur().slice()};state.vals[state.tab]=cur().map(()=>null);clearTimeout(undoTimer);undoTimer=setTimeout(()=>{undo=null;renderRes()},8000);refresh();return}
+  if(b.id==='undo'&&undo){state.vals[undo.tab]=undo.vals;undo=null;refresh();return}
+  if(b.id==='copy'){const f=FORMS[state.tab],t=totals(f,cur()),done=cur().filter(v=>v!=null).length;
+    const txt=`קונרס 3 קצר · ${f.name} · ציוני גלם\n`+t.map(s=>`${s.n}: ${s.raw}/${s.max}`).join('\n')+`\nנענו ${done} מתוך ${cur().length}`;
+    navigator.clipboard?.writeText(txt).then(()=>{b.textContent='הועתק ✓';setTimeout(()=>{b.textContent='העתקת התוצאות'},1600)}).catch(()=>{b.textContent='ההעתקה נחסמה'})}});
+$('quick').addEventListener('input',e=>{const chars=e.target.value.replace(/[^0-3.]/g,'').split(''),vals=cur();
+  for(let i=0;i<vals.length;i++)vals[i]=i<chars.length&&chars[i]!=='.'?+chars[i]:null;renderItems();renderRes()});
+$('quick').addEventListener('blur',syncQuick);
+document.addEventListener('keydown',e=>{const it=e.target.closest&&e.target.closest('.it');if(!it)return;const i=+it.dataset.i;
+  if(/^[0-3]$/.test(e.key)){e.preventDefault();setVal(i,+e.key,true)}
+  else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();setVal(i,null,false)}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();$(`b-${i+(e.key==='ArrowDown'?1:-1)}-0`)?.focus()}});
+all();
+}
+</script>
+</body>
+</html>
